@@ -1,6 +1,70 @@
 {
  "jobs": [
   {
+   "title": "Fraud Analyst - Student position",
+   "company": "Global-e",
+   "source": "Global-e",
+   "location": "Petah-Tikva, Israel",
+   "experience": "at least 2 years",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Python, Pandas",
+   "url": "https://www.comeet.com/jobs/global-e/62.002/fraud-analyst---student-position/9E.576",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://comeet.com/jobs/global-e/62.002/fraud-analyst---student-position/9E.576",
+   "alt_key": "globale|fraud analyst student position|petah tikva",
+   "first_seen": "2026-11-30",
+   "last_seen": "2026-11-30",
+   "company_type": "הייטק"
+  },
+  {
+   "title": "דרוש /ה Senior BI & Analytics Specialist",
+   "company": "One DatAI",
+   "source": "AllJobs",
+   "location": "שוהם",
+   "experience": "3 שנות ניסיון ב-Tableau- לפחות שנ",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, Tableau, Python, DWH",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8856435",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8856435",
+   "alt_key": "onedatai|דרוש ה senior bi analytics specialist|שוהם",
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-30",
+   "company_type": "הייטק"
+  },
+  {
+   "title": "Data Insights & Analytics Lead",
+   "company": "Lumenis",
+   "source": "Lumenis",
+   "location": "Tel Aviv-Yafo, Israel",
+   "experience": "",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, Power BI, Qlik, Python",
+   "url": "https://www.comeet.com/jobs/lumenis/A1.00C/data-insights--analytics-lead/66.374",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://comeet.com/jobs/lumenis/A1.00C/data-insights--analytics-lead/66.374",
+   "alt_key": "lumenis|data insights analytics lead|tel aviv",
+   "first_seen": "2026-10-01",
+   "last_seen": "2026-11-30",
+   "company_type": "הייטק"
+  },
+  {
+   "title": "Product Analyst",
+   "company": "Justt",
+   "source": "Justt",
+   "location": "Tel Aviv-Jaffa, Israel",
+   "experience": "3+ years of experience",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Python, Data Warehouse, Snowflake",
+   "url": "https://www.comeet.com/jobs/justt/36.001/product-analyst/33.57D",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://comeet.com/jobs/justt/36.001/product-analyst/33.57D",
+   "alt_key": "justt|product analyst|tel aviv",
+   "first_seen": "2026-11-16",
+   "last_seen": "2026-11-30",
+   "company_type": "הייטק"
+  },
+  {
    "title": "Business Analyst",
    "company": "PAPAYA",
    "source": "PAPAYA",
@@ -8,12 +72,12 @@
    "experience": "4 years of experience",
    "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Querying, Tableau, Looker, Python, Pandas",
    "url": "https://www.comeet.com/jobs/papayagaming/46.00B/business-analyst/3A.473",
-   "date_display": "28/11/2026",
-   "date_iso": "2026-11-28",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
    "key": "https://comeet.com/jobs/papayagaming/46.00B/business-analyst/3A.473",
    "alt_key": "papaya|business analyst|tel aviv",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -24,12 +88,12 @@
    "experience": "2+ years of experience",
    "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Qlik",
    "url": "https://www.comeet.com/jobs/global-e/62.002/data-analyst/10.379",
-   "date_display": "28/11/2026",
-   "date_iso": "2026-11-28",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
    "key": "https://comeet.com/jobs/global-e/62.002/data-analyst/10.379",
    "alt_key": "globale|data analyst|petah tikva",
    "first_seen": "2026-09-25",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -45,23 +109,7 @@
    "key": "https://www.linkedin.com/jobs/view/4490260350",
    "alt_key": "yad2|senior data analyst|petah tikva",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-11-29",
-   "company_type": "הייטק"
-  },
-  {
-   "title": "דרוש /ה Senior BI & Analytics Specialist",
-   "company": "One DatAI",
-   "source": "AllJobs",
-   "location": "שוהם",
-   "experience": "3 שנות ניסיון ב-Tableau- לפחות שנ",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, Tableau, Python, DWH",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8856435",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8856435",
-   "alt_key": "onedatai|דרוש ה senior bi analytics specialist|שוהם",
-   "first_seen": "2026-11-13",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -93,7 +141,7 @@
    "key": "https://www.linkedin.com/jobs/view/4469320353",
    "alt_key": "paloaltonetworks|sr data analyst|petah tikva",
    "first_seen": "2026-11-27",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -109,7 +157,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493837365",
    "alt_key": "paloaltonetworks|principal product analyst cortex|tel aviv",
    "first_seen": "2026-11-27",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -141,7 +189,7 @@
    "key": "https://job-boards.greenhouse.io/bringg/jobs/8960030002",
    "alt_key": "bringg|global hr operations manager c b hris analytics|tlv",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -157,7 +205,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493366812",
    "alt_key": "aquratedata|senior bi analytics specialist|shoham",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -173,39 +221,7 @@
    "key": "https://www.linkedin.com/jobs/view/4490801850",
    "alt_key": "clarotyforhealthcare|product analyst|israel",
    "first_seen": "2026-11-18",
-   "last_seen": "2026-11-29",
-   "company_type": "הייטק"
-  },
-  {
-   "title": "Product Analyst",
-   "company": "Justt",
-   "source": "Justt",
-   "location": "Tel Aviv-Jaffa, Israel",
-   "experience": "3+ years of experience",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Python, Data Warehouse, Snowflake",
-   "url": "https://www.comeet.com/jobs/justt/36.001/product-analyst/33.57D",
-   "date_display": "26/11/2026",
-   "date_iso": "2026-11-26",
-   "key": "https://comeet.com/jobs/justt/36.001/product-analyst/33.57D",
-   "alt_key": "justt|product analyst|tel aviv",
-   "first_seen": "2026-11-16",
-   "last_seen": "2026-11-29",
-   "company_type": "הייטק"
-  },
-  {
-   "title": "Data Insights & Analytics Lead",
-   "company": "Lumenis",
-   "source": "Lumenis",
-   "location": "Tel Aviv-Yafo, Israel",
-   "experience": "",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, Power BI, Qlik, Python",
-   "url": "https://www.comeet.com/jobs/lumenis/A1.00C/data-insights--analytics-lead/66.374",
-   "date_display": "26/11/2026",
-   "date_iso": "2026-11-26",
-   "key": "https://comeet.com/jobs/lumenis/A1.00C/data-insights--analytics-lead/66.374",
-   "alt_key": "lumenis|data insights analytics lead|tel aviv",
-   "first_seen": "2026-10-01",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -221,7 +237,7 @@
    "key": "https://www.linkedin.com/jobs/view/4470486906",
    "alt_key": "mondaycom|senior marketing analytics|tel aviv",
    "first_seen": "2026-11-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -269,7 +285,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493449127",
    "alt_key": "sap|junior developer data analyst sap hana cloud control plane cost optimization tco|raanana",
    "first_seen": "2026-11-26",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -285,7 +301,7 @@
    "key": "https://www.linkedin.com/jobs/view/4478233196",
    "alt_key": "sygnia|fp a analyst|tel aviv",
    "first_seen": "2026-11-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -317,7 +333,7 @@
    "key": "https://comeet.com/jobs/mize/88.000/operations-analyst/5B.558",
    "alt_key": "mize|operations analyst|tel aviv",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -333,7 +349,7 @@
    "key": "https://comeet.com/jobs/365scores/B3.006/senior-data-analyst/BC.A60",
    "alt_key": "365scores|senior data analyst|tel aviv",
    "first_seen": "2026-11-15",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -349,7 +365,7 @@
    "key": "https://www.linkedin.com/jobs/view/4490301625",
    "alt_key": "wix|ai analyst|tel aviv",
    "first_seen": "2026-11-13",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -381,7 +397,7 @@
    "key": "https://job-boards.eu.greenhouse.io/tripledotstudios/jobs/5044377101",
    "alt_key": "tripledotstudios|senior product analyst|tel aviv",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -413,7 +429,7 @@
    "key": "https://www.linkedin.com/jobs/view/4477255773",
    "alt_key": "appsflyer|data analyst|herzliya",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -445,7 +461,7 @@
    "key": "https://www.linkedin.com/jobs/view/4492399112",
    "alt_key": "dialog|data analyst|center",
    "first_seen": "2026-11-24",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -461,7 +477,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493569510",
    "alt_key": "outlookamusements|data analytics team lead|center",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -525,7 +541,7 @@
    "key": "https://www.linkedin.com/jobs/view/4490315515",
    "alt_key": "paragon|intelligence analyst|tel aviv",
    "first_seen": "2026-11-13",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -557,7 +573,7 @@
    "key": "https://comeet.com/jobs/sunflower/AA.009/business-analyst/01.F5D",
    "alt_key": "sunflower|business analyst|tel aviv",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -573,7 +589,7 @@
    "key": "https://www.linkedin.com/jobs/view/4471324932",
    "alt_key": "arpeely|product data analyst|tel aviv",
    "first_seen": "2026-09-29",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -637,7 +653,7 @@
    "key": "https://www.linkedin.com/jobs/view/4485957022",
    "alt_key": "forter|decision analyst|tel aviv",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -669,7 +685,7 @@
    "key": "https://comeet.com/jobs/guardio/57.000/growth-analyst/75.57C",
    "alt_key": "guardio|growth analyst|tel aviv",
    "first_seen": "2026-11-17",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -701,7 +717,7 @@
    "key": "https://www.linkedin.com/jobs/view/4346873234",
    "alt_key": "modellama|research analyst|center",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -733,7 +749,7 @@
    "key": "https://www.linkedin.com/jobs/view/4467842313",
    "alt_key": "veevacrossix|data analyst pioneer|kiryat ono",
    "first_seen": "2026-11-22",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -781,7 +797,7 @@
    "key": "https://www.linkedin.com/jobs/view/4484982976",
    "alt_key": "melio|senior data analyst|tel aviv",
    "first_seen": "2026-11-21",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -845,7 +861,7 @@
    "key": "https://www.linkedin.com/jobs/view/4492142287",
    "alt_key": "realplay|founding economy analytics manager|tel aviv",
    "first_seen": "2026-11-20",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -941,7 +957,7 @@
    "key": "https://www.linkedin.com/jobs/view/4486871242",
    "alt_key": "drsrada|junior data analyst|netanya",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -989,7 +1005,7 @@
    "key": "https://www.linkedin.com/jobs/view/4491126524",
    "alt_key": "cloudzone|cloud finops analyst|tel aviv",
    "first_seen": "2026-11-18",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1021,7 +1037,7 @@
    "key": "https://comeet.com/jobs/thetaray/72.00F/bi--data-analyst-student/3F.475",
    "alt_key": "thetaray|bi data analyst student|hod hasharon",
    "first_seen": "2026-11-10",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1069,7 +1085,7 @@
    "key": "https://www.linkedin.com/jobs/view/4408239691",
    "alt_key": "similarweb|big data analyst|tel aviv",
    "first_seen": "2026-10-29",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1085,7 +1101,7 @@
    "key": "https://www.linkedin.com/jobs/view/4465725485",
    "alt_key": "appsflyer|commission analyst|herzliya",
    "first_seen": "2026-10-27",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1101,7 +1117,7 @@
    "key": "https://www.linkedin.com/jobs/view/4364671319",
    "alt_key": "similarweb|product analyst|tel aviv",
    "first_seen": "2026-10-14",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1149,7 +1165,7 @@
    "key": "https://www.linkedin.com/jobs/view/4491515197",
    "alt_key": "extreme|bi implementation specialist|center",
    "first_seen": "2026-11-17",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1181,7 +1197,7 @@
    "key": "https://www.linkedin.com/jobs/view/4447017590",
    "alt_key": "moonactive|business data analyst|tel aviv",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1213,7 +1229,7 @@
    "key": "https://www.linkedin.com/jobs/view/4490228120",
    "alt_key": "human|cyber security data analyst|tel aviv",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1245,7 +1261,7 @@
    "key": "https://drushim.co.il/job/39098279/211e47ef",
    "alt_key": "yad2|senior data analyst|פתח תקווה",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1277,7 +1293,7 @@
    "key": "https://www.linkedin.com/jobs/view/4484390972",
    "alt_key": "claroty|security data analyst|tel aviv",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1293,7 +1309,7 @@
    "key": "https://www.linkedin.com/jobs/view/4428612794",
    "alt_key": "modellama|data analyst|raanana",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1341,7 +1357,7 @@
    "key": "https://www.linkedin.com/jobs/view/4488917482",
    "alt_key": "clarotyforhealthcare|security data analyst|israel",
    "first_seen": "2026-11-14",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1389,7 +1405,7 @@
    "key": "https://www.linkedin.com/jobs/view/4489995303",
    "alt_key": "gong|senior product analyst|tel aviv",
    "first_seen": "2026-11-12",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1469,7 +1485,7 @@
    "key": "https://www.linkedin.com/jobs/view/4489645231",
    "alt_key": "canonical|manager people analytics|tel aviv",
    "first_seen": "2026-11-11",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "הייטק"
   },
   {
@@ -1486,70 +1502,6 @@
    "alt_key": "papaya|data analyst|tel aviv",
    "first_seen": "2026-10-24",
    "last_seen": "2026-11-10",
-   "company_type": "הייטק"
-  },
-  {
-   "title": "Production Analyst",
-   "company": "Pagaya Israel",
-   "source": "Pagaya Israel",
-   "location": "Tel Aviv, Israel",
-   "experience": "2 years",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, Looker, Python, Pandas, Database",
-   "url": "https://job-boards.greenhouse.io/pagayais/jobs/8198803003",
-   "date_display": "09/11/2026",
-   "date_iso": "2026-11-09",
-   "key": "https://job-boards.greenhouse.io/pagayais/jobs/8198803003",
-   "alt_key": "pagaya|production analyst|tel aviv",
-   "first_seen": "2026-11-10",
-   "last_seen": "2026-11-11",
-   "company_type": "הייטק"
-  },
-  {
-   "title": "Commercial Operations Analyst",
-   "company": "LTX.io",
-   "source": "LinkedIn",
-   "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-   "experience": "2+ years of experience",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL",
-   "url": "https://www.linkedin.com/jobs/view/4488853561",
-   "date_display": "09/11/2026",
-   "date_iso": "2026-11-09",
-   "key": "https://www.linkedin.com/jobs/view/4488853561",
-   "alt_key": "ltxio|commercial operations analyst|tel aviv",
-   "first_seen": "2026-11-10",
-   "last_seen": "2026-11-29",
-   "company_type": "הייטק"
-  },
-  {
-   "title": "Director, Talent Analytics",
-   "company": "Canonical",
-   "source": "LinkedIn",
-   "location": "Tel Aviv-Yafo, Tel Aviv District, Israel",
-   "experience": "7+ years experience",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, Python",
-   "url": "https://www.linkedin.com/jobs/view/4488852717",
-   "date_display": "09/11/2026",
-   "date_iso": "2026-11-09",
-   "key": "https://www.linkedin.com/jobs/view/4488852717",
-   "alt_key": "canonical|director talent analytics|tel aviv",
-   "first_seen": "2026-11-10",
-   "last_seen": "2026-11-29",
-   "company_type": "הייטק"
-  },
-  {
-   "title": "אנליסט.ית שיווק",
-   "company": "Extreme Group",
-   "source": "AllJobs",
-   "location": "פתח תקווה",
-   "experience": "ניסיון של שנה לפחות כאנליסט/ית נתונים",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: Database (מסד/בסיס נתונים)",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8770548",
-   "date_display": "09/11/2026",
-   "date_iso": "2026-11-09",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8770548",
-   "alt_key": "extreme|אנליסט ית שיווק|פתח תקווה",
-   "first_seen": "2026-09-26",
-   "last_seen": "2026-11-11",
    "company_type": "הייטק"
   },
   {
@@ -1581,8 +1533,56 @@
    "key": "https://www.linkedin.com/jobs/view/4489989676",
    "alt_key": "onezerobank|secops ir analyst|tel aviv",
    "first_seen": "2026-11-12",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "בנקים"
+  },
+  {
+   "title": "אנליסט.ית איסור הלבנת הון ומימון טרור לחברת Cal",
+   "company": "Cal כרטיסי אשראי לישראל",
+   "source": "AllJobs",
+   "location": "בני ברק",
+   "experience": "",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8920745",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8920745",
+   "alt_key": "calכרטיסיאשראילישראל|אנליסט ית איסור הלבנת הון ומימון טרור לחברת cal|בני ברק",
+   "first_seen": "2026-11-30",
+   "last_seen": "2026-11-30",
+   "company_type": "ביטוח ופיננסים"
+  },
+  {
+   "title": "Data Analyst להראל ביטוח ופיננסים!",
+   "company": "הראל ביטוח ופיננסים",
+   "source": "Drushim",
+   "location": "רמת גן",
+   "experience": "1-2 שנים",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Tableau, Python, Database (מסד/בסיס נתונים)",
+   "url": "https://www.drushim.co.il/job/39186325/2f027995/",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://drushim.co.il/job/39186325/2f027995",
+   "alt_key": "הראלביטוחופיננסים|data analyst להראל ביטוח ופיננסים|רמת גן",
+   "first_seen": "2026-11-30",
+   "last_seen": "2026-11-30",
+   "company_type": "ביטוח ופיננסים"
+  },
+  {
+   "title": "אנליסט.ית איסור הלבנת הון ומימון טרור לחברת Cal",
+   "company": "Cal",
+   "source": "Drushim",
+   "location": "בני ברק",
+   "experience": "1-2 שנים",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL",
+   "url": "https://www.drushim.co.il/job/39231849/da548af9/",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://drushim.co.il/job/39231849/da548af9",
+   "alt_key": "cal|אנליסט ית איסור הלבנת הון ומימון טרור לחברת cal|בני ברק",
+   "first_seen": "2026-11-30",
+   "last_seen": "2026-11-30",
+   "company_type": "ביטוח ופיננסים"
   },
   {
    "title": "דאטה אנליסט.ית",
@@ -1592,12 +1592,12 @@
    "experience": "ניסיון של 2+ שנים בתפקיד אנליטי",
    "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Tableau, Power BI, Python; ישראל הוסקה מההקשר",
    "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9921690",
-   "date_display": "28/11/2026",
-   "date_iso": "2026-11-28",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
    "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9921690",
    "alt_key": "מנורהמבטחיםביטוח|דאטה אנליסט ית|ישראל",
    "first_seen": "2026-11-13",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1608,12 +1608,12 @@
    "experience": "ללא נסיון",
    "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, Tableau, Querying (שאילתות)",
    "url": "https://www.drushim.co.il/job/39036795/eceba902/",
-   "date_display": "28/11/2026",
-   "date_iso": "2026-11-28",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
    "key": "https://drushim.co.il/job/39036795/eceba902",
    "alt_key": "cal|אנליסט ית חדר מבצעים לחברת cal משרה זמנית|בני ברק",
    "first_seen": "2026-11-10",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1624,12 +1624,12 @@
    "experience": "",
    "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, Tableau",
    "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8817827",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
    "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8817827",
    "alt_key": "calכרטיסיאשראילישראל|אנליסט ית ניהול ופיתוח אשראי צרכני לחברת cal|בני ברק",
    "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1640,12 +1640,12 @@
    "experience": "ניסיון של 4 שנים לפחות כאנליסט/ית FP",
    "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: Power BI",
    "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8825692",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
    "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8825692",
    "alt_key": "nextage|senior fp a analyst|רעננה",
    "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1661,7 +1661,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493818831",
    "alt_key": "g2risksolutions|data analyst|tel aviv",
    "first_seen": "2026-11-27",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1741,7 +1741,7 @@
    "key": "https://drushim.co.il/job/38493566/34b81301",
    "alt_key": "מגדלביטוחופיננסים|אנליסט ית נתונים ומיישם מערכת crm|פתח תקווה",
    "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1757,7 +1757,7 @@
    "key": "https://www.linkedin.com/jobs/view/4492399046",
    "alt_key": "calcreditcards|data analyst temporary position jb 26086|bnei brak",
    "first_seen": "2026-11-24",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1821,7 +1821,7 @@
    "key": "https://www.linkedin.com/jobs/view/4494363861",
    "alt_key": "cover|business data analyst|petah tikva",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1837,7 +1837,7 @@
    "key": "https://www.linkedin.com/jobs/view/4477170279",
    "alt_key": "ice|analyst trading operations|tel aviv",
    "first_seen": "2026-11-20",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1853,7 +1853,7 @@
    "key": "https://www.linkedin.com/jobs/view/4490428672",
    "alt_key": "avatrade|vp data analytics|herzliya",
    "first_seen": "2026-11-18",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1885,7 +1885,7 @@
    "key": "https://www.linkedin.com/jobs/view/4383696007",
    "alt_key": "nextage|senior financial planning analyst 3113|raanana",
    "first_seen": "2026-11-12",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1901,7 +1901,7 @@
    "key": "https://www.linkedin.com/jobs/view/4489551823",
    "alt_key": "bridgewise|funds etf expert analyst|ramat gan",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1917,7 +1917,7 @@
    "key": "https://www.linkedin.com/jobs/view/4489548873",
    "alt_key": "bridgewise|investment strategy analyst|ramat gan",
    "first_seen": "2026-11-14",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1933,7 +1933,7 @@
    "key": "https://drushim.co.il/job/39074586/417f7970",
    "alt_key": "מנורהמבטחים|אנליסט ית התחזויות ניהול זהויות וממשל הרשאות|רמת גן",
    "first_seen": "2026-11-13",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ביטוח ופיננסים"
   },
   {
@@ -1985,6 +1985,118 @@
    "company_type": "ביטוח ופיננסים"
   },
   {
+   "title": "Clinical IT Business Analyst",
+   "company": "G-Ness",
+   "source": "JobMaster",
+   "location": "נתניה",
+   "experience": "4+ years",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI",
+   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9921880",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9921880",
+   "alt_key": "gness|clinical it business analyst|נתניה",
+   "first_seen": "2026-11-13",
+   "last_seen": "2026-11-30",
+   "company_type": "ייעוץ ושירותי IT"
+  },
+  {
+   "title": "אנליסט/ית מלאי ובקרה",
+   "company": "G-Ness",
+   "source": "JobMaster",
+   "location": "חולון",
+   "experience": "ניסיון של שנתיים לפחות בעבודה עם בסיסי נת",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: Database (מסד/בסיס נתונים)",
+   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9846448",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9846448",
+   "alt_key": "gness|אנליסט ית מלאי ובקרה|חולון",
+   "first_seen": "2026-09-26",
+   "last_seen": "2026-11-30",
+   "company_type": "ייעוץ ושירותי IT"
+  },
+  {
+   "title": "אנליסט/ית דיגיטל לבנק מוביל!",
+   "company": "קבוצת Aman",
+   "source": "Drushim",
+   "location": "לוד",
+   "experience": "1-2 שנים",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: Querying (שאילתות)",
+   "url": "https://www.drushim.co.il/job/39231032/aefd1e6a/",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://drushim.co.il/job/39231032/aefd1e6a",
+   "alt_key": "קבוצתaman|אנליסט ית דיגיטל לבנק מוביל|לוד",
+   "first_seen": "2026-11-30",
+   "last_seen": "2026-11-30",
+   "company_type": "ייעוץ ושירותי IT"
+  },
+  {
+   "title": "Data Analyst",
+   "company": "G STAT",
+   "source": "Drushim",
+   "location": "תל אביב, רמת גן",
+   "experience": "1-2 שנים",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Database (מסד/בסיס נתונים), Querying (שאילתות)",
+   "url": "https://www.drushim.co.il/job/39168370/21d449b9/",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://drushim.co.il/job/39168370/21d449b9",
+   "alt_key": "gstat|data analyst|תל אביב",
+   "first_seen": "2026-11-23",
+   "last_seen": "2026-11-30",
+   "company_type": "ייעוץ ושירותי IT"
+  },
+  {
+   "title": "Data Analyst",
+   "company": "G-STAT",
+   "source": "LinkedIn",
+   "location": "Center District, Israel",
+   "experience": "1 year of experience",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI",
+   "url": "https://www.linkedin.com/jobs/view/4490226901",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://www.linkedin.com/jobs/view/4490226901",
+   "alt_key": "gstat|data analyst|center",
+   "first_seen": "2026-11-16",
+   "last_seen": "2026-11-30",
+   "company_type": "ייעוץ ושירותי IT"
+  },
+  {
+   "title": "דרוש/ה מיישם.ת BI – Qlik Sense",
+   "company": "Logica-IT",
+   "source": "Drushim",
+   "location": "תל אביב",
+   "experience": "3-4 שנים",
+   "reason": "כותרת לא סטנדרטית - מהות התפקיד Data Analytics; מילות מפתח בתיאור: SQL, Qlik, Database (מסד/בסיס נתונים), Querying (שאילתות)",
+   "url": "https://www.drushim.co.il/job/38925968/b8bbdf0a/",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://drushim.co.il/job/38925968/b8bbdf0a",
+   "alt_key": "logicait|דרוש ה מיישם ת bi qlik sense|תל אביב",
+   "first_seen": "2026-11-12",
+   "last_seen": "2026-11-30",
+   "company_type": "ייעוץ ושירותי IT"
+  },
+  {
+   "title": "DATA ANALYST",
+   "company": "G STAT",
+   "source": "Drushim",
+   "location": "בני ברק, רמת גן",
+   "experience": "3-4 שנים",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL",
+   "url": "https://www.drushim.co.il/job/38612639/fd70121d/",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://drushim.co.il/job/38612639/fd70121d",
+   "alt_key": "gstat|data analyst|בני ברק",
+   "first_seen": "2026-10-05",
+   "last_seen": "2026-11-30",
+   "company_type": "ייעוץ ושירותי IT"
+  },
+  {
    "title": "GIS Data Analyst (38211)",
    "company": "מרטנס | Mertens – מקבוצת מלם תים",
    "source": "LinkedIn",
@@ -1997,7 +2109,7 @@
    "key": "https://www.linkedin.com/jobs/view/4495500453",
    "alt_key": "מרטנסmertensמקבוצתמלםתים|gis data analyst 38211|center",
    "first_seen": "2026-11-27",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2029,55 +2141,7 @@
    "key": "https://comeet.com/jobs/matrix-ifs/19.00F/aml-business-analyst/83.47D",
    "alt_key": "matrixglobal|aml business analyst|us",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-11-29",
-   "company_type": "ייעוץ ושירותי IT"
-  },
-  {
-   "title": "Clinical IT Business Analyst",
-   "company": "G-Ness",
-   "source": "JobMaster",
-   "location": "נתניה",
-   "experience": "4+ years",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9921880",
-   "date_display": "26/11/2026",
-   "date_iso": "2026-11-26",
-   "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9921880",
-   "alt_key": "gness|clinical it business analyst|נתניה",
-   "first_seen": "2026-11-13",
-   "last_seen": "2026-11-29",
-   "company_type": "ייעוץ ושירותי IT"
-  },
-  {
-   "title": "אנליסט/ית מלאי ובקרה",
-   "company": "G-Ness",
-   "source": "JobMaster",
-   "location": "חולון",
-   "experience": "ניסיון של שנתיים לפחות בעבודה עם בסיסי נת",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: Database (מסד/בסיס נתונים)",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9846448",
-   "date_display": "26/11/2026",
-   "date_iso": "2026-11-26",
-   "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9846448",
-   "alt_key": "gness|אנליסט ית מלאי ובקרה|חולון",
-   "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
-   "company_type": "ייעוץ ושירותי IT"
-  },
-  {
-   "title": "Data Analyst",
-   "company": "G STAT",
-   "source": "Drushim",
-   "location": "תל אביב, רמת גן",
-   "experience": "1-2 שנים",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Database (מסד/בסיס נתונים), Querying (שאילתות)",
-   "url": "https://www.drushim.co.il/job/39168370/21d449b9/",
-   "date_display": "24/11/2026",
-   "date_iso": "2026-11-24",
-   "key": "https://drushim.co.il/job/39168370/21d449b9",
-   "alt_key": "gstat|data analyst|תל אביב",
-   "first_seen": "2026-11-23",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2093,23 +2157,7 @@
    "key": "https://drushim.co.il/job/38958154/96f70622",
    "alt_key": "gstat|סטודנט ית לתפקיד אנליסט ית מתחיל ה|בני ברק",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-11-29",
-   "company_type": "ייעוץ ושירותי IT"
-  },
-  {
-   "title": "DATA ANALYST",
-   "company": "G STAT",
-   "source": "Drushim",
-   "location": "בני ברק, רמת גן",
-   "experience": "3-4 שנים",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL",
-   "url": "https://www.drushim.co.il/job/38612639/fd70121d/",
-   "date_display": "24/11/2026",
-   "date_iso": "2026-11-24",
-   "key": "https://drushim.co.il/job/38612639/fd70121d",
-   "alt_key": "gstat|data analyst|בני ברק",
-   "first_seen": "2026-10-05",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2125,7 +2173,7 @@
    "key": "https://drushim.co.il/job/38978427/6efbb25f",
    "alt_key": "קבוצתaman|אנליסט ית נתונים|לוד",
    "first_seen": "2026-11-05",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2141,7 +2189,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493197451",
    "alt_key": "gstat|analyst model developer|center",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2189,7 +2237,7 @@
    "key": "https://drushim.co.il/job/39069684/04e479c1",
    "alt_key": "gstat|אנליסט ית ניהול פיננסי|תל אביב",
    "first_seen": "2026-11-16",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2205,7 +2253,7 @@
    "key": "https://drushim.co.il/job/38827187/9bc735bc",
    "alt_key": "קבוצתיעל|אנליסט ית soc tier 2|פתח תקווה",
    "first_seen": "2026-11-18",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2221,23 +2269,7 @@
    "key": "https://drushim.co.il/job/38497670/21acf914",
    "alt_key": "קבוצתיעל|דאטה אנליסט ית אשראי|בני ברק",
    "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
-   "company_type": "ייעוץ ושירותי IT"
-  },
-  {
-   "title": "דרוש/ה מיישם.ת BI – Qlik Sense",
-   "company": "Logica-IT",
-   "source": "Drushim",
-   "location": "תל אביב",
-   "experience": "3-4 שנים",
-   "reason": "כותרת לא סטנדרטית - מהות התפקיד Data Analytics; מילות מפתח בתיאור: SQL, Qlik, Database (מסד/בסיס נתונים), Querying (שאילתות)",
-   "url": "https://www.drushim.co.il/job/38925968/b8bbdf0a/",
-   "date_display": "19/11/2026",
-   "date_iso": "2026-11-19",
-   "key": "https://drushim.co.il/job/38925968/b8bbdf0a",
-   "alt_key": "logicait|דרוש ה מיישם ת bi qlik sense|תל אביב",
-   "first_seen": "2026-11-12",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2253,7 +2285,7 @@
    "key": "https://drushim.co.il/job/38728767/70265e90",
    "alt_key": "qualityai|24185 clinical business analyst|נתניה",
    "first_seen": "2026-10-29",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2321,22 +2353,6 @@
    "company_type": "ייעוץ ושירותי IT"
   },
   {
-   "title": "Data Analyst",
-   "company": "G-STAT",
-   "source": "LinkedIn",
-   "location": "Center District, Israel",
-   "experience": "1 year of experience",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI",
-   "url": "https://www.linkedin.com/jobs/view/4490226901",
-   "date_display": "15/11/2026",
-   "date_iso": "2026-11-15",
-   "key": "https://www.linkedin.com/jobs/view/4490226901",
-   "alt_key": "gstat|data analyst|center",
-   "first_seen": "2026-11-16",
-   "last_seen": "2026-11-28",
-   "company_type": "ייעוץ ושירותי IT"
-  },
-  {
    "title": "Financial Analyst",
    "company": "G-STAT",
    "source": "LinkedIn",
@@ -2397,7 +2413,7 @@
    "key": "https://www.linkedin.com/jobs/view/4484441528",
    "alt_key": "qualityai|24185 clinical business analyst|netanya",
    "first_seen": "2026-10-29",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2417,22 +2433,6 @@
    "company_type": "ייעוץ ושירותי IT"
   },
   {
-   "title": "Competitive Intelligence Analyst - Student",
-   "company": "HP",
-   "source": "LinkedIn",
-   "location": "Ness Ziona, Center District, Israel",
-   "experience": "Minimum 2 years",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, Power BI, Python",
-   "url": "https://www.linkedin.com/jobs/view/4488896753",
-   "date_display": "09/11/2026",
-   "date_iso": "2026-11-09",
-   "key": "https://www.linkedin.com/jobs/view/4488896753",
-   "alt_key": "hp|competitive intelligence analyst student|ness ziona",
-   "first_seen": "2026-11-10",
-   "last_seen": "2026-11-10",
-   "company_type": "ייעוץ ושירותי IT"
-  },
-  {
    "title": "קישור לעמוד המשרה: Data Analyst",
    "company": "אלעד קריירה",
    "source": "eladsoft.com",
@@ -2445,7 +2445,7 @@
    "key": "https://careers.eladsoft.com/jobs/1008433",
    "alt_key": "אלעדקריירה|קישור לעמוד המשרה data analyst|לא ידוע דורש אימות",
    "first_seen": "2026-11-27",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2461,7 +2461,7 @@
    "key": "https://matrix.co.il/jobs/משרות/%d7%a0%d7%99%d7%aa%d7%95%d7%97-%d7%9e%d7%a2%d7%a8%d7%9b%d7%95%d7%aa",
    "alt_key": "מטריקסמשרות|ניתוח מערכות מידע business analyst|ישראל",
    "first_seen": "2026-10-27",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2525,7 +2525,7 @@
    "key": "https://tasc-consulting.com/career-path/data-ai",
    "alt_key": "tascconsultingcapital|data ai|לא ידוע דורש אימות",
    "first_seen": "2026-09-30",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2541,7 +2541,7 @@
    "key": "https://tasc-consulting.com/careers/data-strategy-consultant",
    "alt_key": "tascconsultingcapital|data strategy consultant junior position|לא ידוע דורש אימות",
    "first_seen": "2026-09-30",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2557,7 +2557,7 @@
    "key": "https://tasc-consulting.com/careers/senior-data-specialist",
    "alt_key": "tascconsultingcapital|data associate|לא ידוע דורש אימות",
    "first_seen": "2026-09-30",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "ייעוץ ושירותי IT"
   },
   {
@@ -2609,6 +2609,22 @@
    "company_type": "ייעוץ ושירותי IT"
   },
   {
+   "title": "כלכלן.ית /רכז.ת תאגיד בריאות לג\"פים",
+   "company": "המרכז הרפואי תל אביב (איכילוב)",
+   "source": "AllJobs",
+   "location": "תל אביב יפו",
+   "experience": "ניסיון של שנה-שנתיים ככלכלנ",
+   "reason": "כותרת לא סטנדרטית - מהות התפקיד Data Analytics; מילות מפתח בתיאור: SQL, Power BI",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8881852",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8881852",
+   "alt_key": "המרכזהרפואיתלאביבאיכילוב|כלכלן ית רכז ת תאגיד בריאות לגפים|תל אביב",
+   "first_seen": "2026-11-04",
+   "last_seen": "2026-11-30",
+   "company_type": "בריאות ופארמה"
+  },
+  {
    "title": "אנליסט/ית  בכיר/ה",
    "company": "כללית מושלם",
    "source": "JobMaster",
@@ -2625,22 +2641,6 @@
    "company_type": "בריאות ופארמה"
   },
   {
-   "title": "כלכלן.ית /רכז.ת תאגיד בריאות לג\"פים",
-   "company": "המרכז הרפואי תל אביב (איכילוב)",
-   "source": "AllJobs",
-   "location": "תל אביב יפו",
-   "experience": "ניסיון של שנה-שנתיים ככלכלנ",
-   "reason": "כותרת לא סטנדרטית - מהות התפקיד Data Analytics; מילות מפתח בתיאור: SQL, Power BI",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8881852",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8881852",
-   "alt_key": "המרכזהרפואיתלאביבאיכילוב|כלכלן ית רכז ת תאגיד בריאות לגפים|תל אביב",
-   "first_seen": "2026-11-04",
-   "last_seen": "2026-11-29",
-   "company_type": "בריאות ופארמה"
-  },
-  {
    "title": "אנליסט/ית  בכיר/ה",
    "company": "כללית מושלם",
    "source": "Drushim",
@@ -2653,7 +2653,7 @@
    "key": "https://drushim.co.il/job/39194742/61d27187",
    "alt_key": "כלליתמושלם|אנליסט ית בכיר ה|רמת גן",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "בריאות ופארמה"
   },
   {
@@ -2669,7 +2669,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493622463",
    "alt_key": "tevapharmaceuticals|systems business intelligence analyst maternity leave cover|tel aviv",
    "first_seen": "2026-11-24",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "בריאות ופארמה"
   },
   {
@@ -2701,7 +2701,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493733502",
    "alt_key": "partner|analyst 2866|rosh haayin",
    "first_seen": "2026-11-24",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "תקשורת ומדיה"
   },
   {
@@ -2717,7 +2717,7 @@
    "key": "https://drushim.co.il/job/39139091/275dec78",
    "alt_key": "partner|אנליסט ית עסקי ת לחטיבת השיווק|ראש העין",
    "first_seen": "2026-11-24",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "תקשורת ומדיה"
   },
   {
@@ -2733,7 +2733,7 @@
    "key": "https://www.linkedin.com/jobs/view/4488681554",
    "alt_key": "sidelines|partnerships project analyst|tel aviv",
    "first_seen": "2026-11-12",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "תקשורת ומדיה"
   },
   {
@@ -2749,7 +2749,7 @@
    "key": "https://www.linkedin.com/jobs/view/4487470376",
    "alt_key": "bringiton|senior data analyst gaming|israel",
    "first_seen": "2026-11-11",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "תקשורת ומדיה"
   },
   {
@@ -2760,12 +2760,12 @@
    "experience": "2-4 years",
    "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: Power BI",
    "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9931393",
-   "date_display": "28/11/2026",
-   "date_iso": "2026-11-28",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
    "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9931393",
    "alt_key": "קבוצתשטראוס|fp a analyst strauss coffee international|פתח תקווה",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "קמעונאות ומוצרי צריכה"
   },
   {
@@ -2781,7 +2781,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493004584",
    "alt_key": "pepsico|sodastream senior commercial analyst|kfar saba",
    "first_seen": "2026-11-26",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "קמעונאות ומוצרי צריכה"
   },
   {
@@ -2797,7 +2797,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493188933",
    "alt_key": "pango|business data analyst|petah tikva",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "קמעונאות ומוצרי צריכה"
   },
   {
@@ -2813,7 +2813,7 @@
    "key": "https://drushim.co.il/job/38949870/1cc4315f",
    "alt_key": "סופרפארם|דרוש ה אנליסט ית בתחום השיווק|הרצליה",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "קמעונאות ומוצרי צריכה"
   },
   {
@@ -2845,7 +2845,7 @@
    "key": "https://www.linkedin.com/jobs/view/4492776743",
    "alt_key": "reckitt|trade marketing analyst maternity cover|hod hasharon",
    "first_seen": "2026-11-20",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "קמעונאות ומוצרי צריכה"
   },
   {
@@ -2877,7 +2877,7 @@
    "key": "https://drushim.co.il/job/38421765/446cb8d4",
    "alt_key": "factory54|אנליסט ית מסחרי ת|תל אביב",
    "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "קמעונאות ומוצרי צריכה"
   },
   {
@@ -2893,7 +2893,7 @@
    "key": "https://www.linkedin.com/jobs/view/4480093485",
    "alt_key": "pepsico|sodastream analytics insights analyst|kfar saba",
    "first_seen": "2026-11-14",
-   "last_seen": "2026-11-28",
+   "last_seen": "2026-11-30",
    "company_type": "קמעונאות ומוצרי צריכה"
   },
   {
@@ -2909,7 +2909,7 @@
    "key": "https://www.linkedin.com/jobs/view/4451777218",
    "alt_key": "pepsico|sodastream fp a analyst|kfar saba",
    "first_seen": "2026-11-14",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "קמעונאות ומוצרי צריכה"
   },
   {
@@ -2957,7 +2957,7 @@
    "key": "https://comeet.com/jobs/enlightenergy/99.006/pmo--ai-data-center/AE.470",
    "alt_key": "enlight|pmo ai data center|rosh haayin",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "תעשייה ביטחון ואנרגיה"
   },
   {
@@ -2989,7 +2989,7 @@
    "key": "https://drushim.co.il/job/38951827/aef7b744",
    "alt_key": "אמישראגזenergy|כלכלן ית|תל אביב",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "תעשייה ביטחון ואנרגיה"
   },
   {
@@ -3021,8 +3021,88 @@
    "key": "https://drushim.co.il/job/38950630/ba97aa30",
    "alt_key": "אמישראגזenergy|כלכלן ית עם תנאים מעולים|תל אביב",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "תעשייה ביטחון ואנרגיה"
+  },
+  {
+   "title": "אנליסט /ית עסקי /ת ופיננסי /ת FP A /Sales Analyst | חברה גלובלית | גדרה",
+   "company": "SVT JOBS",
+   "source": "AllJobs",
+   "location": "גדרה",
+   "experience": "4-5 שנות ניסיון ב-FP A",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Python",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8922188",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8922188",
+   "alt_key": "svtjobs|אנליסט ית עסקי ת ופיננסי ת fp a sales analyst חברה גלובלית גדרה|גדרה",
+   "first_seen": "2026-11-30",
+   "last_seen": "2026-11-30",
+   "company_type": "אחר"
+  },
+  {
+   "title": "data Analyst",
+   "company": "ריקרוטיקס בע\"מ",
+   "source": "AllJobs",
+   "location": "הרצליה, Israel | תל אביב יפו, Israel | חולון, Israel | פתח תקווה, Israel | רמלה, Israel",
+   "experience": "3+ years of experience",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Tableau, Power BI, Looker, Python",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8919720",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8919720",
+   "alt_key": "ריקרוטיקס|data analyst|הרצליה",
+   "first_seen": "2026-11-27",
+   "last_seen": "2026-11-30",
+   "company_type": "אחר"
+  },
+  {
+   "title": "אנליסט /ית מומחה לניהול פיננסי",
+   "company": "Comblack",
+   "source": "AllJobs",
+   "location": "קרית שדה התעופה",
+   "experience": "ניסיון של 2-4 שנים בתחומי ה-ALM",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, DWH, Database (מסד/בסיס נתונים), Querying (שאילתות)",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8919303",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8919303",
+   "alt_key": "comblack|אנליסט ית מומחה לניהול פיננסי|קרית שדה התעופה",
+   "first_seen": "2026-11-27",
+   "last_seen": "2026-11-30",
+   "company_type": "אחר"
+  },
+  {
+   "title": "הייטקזון מגייסת אנליסט /ית שישנה את המשחק!",
+   "company": "הייטקזון",
+   "source": "AllJobs",
+   "location": "כפר סבא ו רעננה",
+   "experience": "ניסיון של שנתיים לפחות בתחום אנליזה שימוש",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8891334",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8891334",
+   "alt_key": "הייטקזון|הייטקזון מגייסת אנליסט ית שישנה את המשחק|כפר סבא",
+   "first_seen": "2026-11-10",
+   "last_seen": "2026-11-30",
+   "company_type": "אחר"
+  },
+  {
+   "title": "מנהל /ת פרויקטים /אנליסט /ית שרשרת אספקה -",
+   "company": "ישומים  לבכירים",
+   "source": "AllJobs",
+   "location": "רמת ישי",
+   "experience": "ניסיון של לפחות 3 שנים בניהול פרויקטי",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: Power BI",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8879938",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8879938",
+   "alt_key": "ישומיםלבכירים|מנהל ת פרויקטים אנליסט ית שרשרת אספקה|רמת",
+   "first_seen": "2026-11-03",
+   "last_seen": "2026-11-30",
+   "company_type": "אחר"
   },
   {
    "title": "דאטה אנליסט",
@@ -3032,12 +3112,12 @@
    "experience": "ניסיון של 3 שנים לפחות בתפקיד דאטה א",
    "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Querying (שאילתות)",
    "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9839966",
-   "date_display": "29/11/2026",
-   "date_iso": "2026-11-29",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
    "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9839966",
    "alt_key": "חברתדוארישראל|דאטה אנליסט|מודיעין",
    "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3048,12 +3128,44 @@
    "experience": "",
    "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, DWH, Database (מסד/בסיס נתונים), Data Warehouse (מחסן נתונים), Querying (שאילתות)",
    "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9932714",
-   "date_display": "28/11/2026",
-   "date_iso": "2026-11-28",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
    "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9932714",
    "alt_key": "קומבלקאייטי|אנליסט ית ניהול פיננסי|שוהם",
    "first_seen": "2026-11-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
+   "company_type": "אחר"
+  },
+  {
+   "title": "דרוש.ה אנליסט.ית עסקי.ת. לחברת בטוח",
+   "company": "נעמי מומחית בהשמת עובדים",
+   "source": "Drushim",
+   "location": "תל אביב",
+   "experience": "3-4 שנים",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI, Database (מסד/בסיס נתונים)",
+   "url": "https://www.drushim.co.il/job/39110610/d35fb833/",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://drushim.co.il/job/39110610/d35fb833",
+   "alt_key": "נעמימומחיתבהשמתעובדים|דרוש ה אנליסט ית עסקי ת לחברת בטוח|תל אביב",
+   "first_seen": "2026-11-17",
+   "last_seen": "2026-11-30",
+   "company_type": "אחר"
+  },
+  {
+   "title": "(Senior) Business Analyst – User Acquisition and Growth",
+   "company": "R.Y.B. PLACEMENT AGENCY",
+   "source": "JobMaster",
+   "location": "תל אביב יפו",
+   "experience": "3+ years of experience",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Tableau, Looker",
+   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9911027",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9911027",
+   "alt_key": "rybplacementagency|senior business analyst user acquisition growth|תל אביב",
+   "first_seen": "2026-11-02",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3069,23 +3181,7 @@
    "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8914853",
    "alt_key": "ריקרוטיקס|data analyst|רמת השרון",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-11-29",
-   "company_type": "אחר"
-  },
-  {
-   "title": "(Senior) Business Analyst – User Acquisition and Growth",
-   "company": "R.Y.B. PLACEMENT AGENCY",
-   "source": "JobMaster",
-   "location": "תל אביב יפו",
-   "experience": "3+ years of experience",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Tableau, Looker",
-   "url": "https://www.jobmaster.co.il/jobs/checknum.asp?key=9911027",
-   "date_display": "28/11/2026",
-   "date_iso": "2026-11-28",
-   "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9911027",
-   "alt_key": "rybplacementagency|senior business analyst user acquisition growth|תל אביב",
-   "first_seen": "2026-11-02",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3101,70 +3197,6 @@
    "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9898217",
    "alt_key": "ilexmedical|אנליסט תפעול ופלנר|שוהם",
    "first_seen": "2026-10-25",
-   "last_seen": "2026-11-29",
-   "company_type": "אחר"
-  },
-  {
-   "title": "data Analyst",
-   "company": "ריקרוטיקס בע\"מ",
-   "source": "AllJobs",
-   "location": "הרצליה, Israel | תל אביב יפו, Israel | חולון, Israel | פתח תקווה, Israel | רמלה, Israel",
-   "experience": "3+ years of experience",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Tableau, Power BI, Looker, Python",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8919720",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8919720",
-   "alt_key": "ריקרוטיקס|data analyst|הרצליה",
-   "first_seen": "2026-11-27",
-   "last_seen": "2026-11-29",
-   "company_type": "אחר"
-  },
-  {
-   "title": "אנליסט /ית מומחה לניהול פיננסי",
-   "company": "Comblack",
-   "source": "AllJobs",
-   "location": "קרית שדה התעופה",
-   "experience": "ניסיון של 2-4 שנים בתחומי ה-ALM",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, DWH, Database (מסד/בסיס נתונים), Querying (שאילתות)",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8919303",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8919303",
-   "alt_key": "comblack|אנליסט ית מומחה לניהול פיננסי|קרית שדה התעופה",
-   "first_seen": "2026-11-27",
-   "last_seen": "2026-11-29",
-   "company_type": "אחר"
-  },
-  {
-   "title": "הייטקזון מגייסת אנליסט /ית שישנה את המשחק!",
-   "company": "הייטקזון",
-   "source": "AllJobs",
-   "location": "כפר סבא ו רעננה",
-   "experience": "ניסיון של שנתיים לפחות בתחום אנליזה שימוש",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8891334",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8891334",
-   "alt_key": "הייטקזון|הייטקזון מגייסת אנליסט ית שישנה את המשחק|כפר סבא",
-   "first_seen": "2026-11-10",
-   "last_seen": "2026-11-29",
-   "company_type": "אחר"
-  },
-  {
-   "title": "מנהל /ת פרויקטים /אנליסט /ית שרשרת אספקה -",
-   "company": "ישומים  לבכירים",
-   "source": "AllJobs",
-   "location": "רמת ישי",
-   "experience": "ניסיון של לפחות 3 שנים בניהול פרויקטי",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: Power BI",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8879938",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8879938",
-   "alt_key": "ישומיםלבכירים|מנהל ת פרויקטים אנליסט ית שרשרת אספקה|רמת",
-   "first_seen": "2026-11-03",
    "last_seen": "2026-11-29",
    "company_type": "אחר"
   },
@@ -3197,7 +3229,7 @@
    "key": "https://drushim.co.il/job/39206636/d7760c18",
    "alt_key": "jobtime|כלכלן ית למפעל בקיסריה|חדרה",
    "first_seen": "2026-11-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3213,7 +3245,7 @@
    "key": "https://www.linkedin.com/jobs/view/4461000037",
    "alt_key": "helfy|business analyst|herzliya",
    "first_seen": "2026-11-25",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3265,22 +3297,6 @@
    "company_type": "אחר"
   },
   {
-   "title": "דרוש.ה אנליסט.ית עסקי.ת. לחברת בטוח",
-   "company": "נעמי מומחית בהשמת עובדים",
-   "source": "Drushim",
-   "location": "תל אביב",
-   "experience": "3-4 שנים",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI, Database (מסד/בסיס נתונים)",
-   "url": "https://www.drushim.co.il/job/39110610/d35fb833/",
-   "date_display": "24/11/2026",
-   "date_iso": "2026-11-24",
-   "key": "https://drushim.co.il/job/39110610/d35fb833",
-   "alt_key": "נעמימומחיתבהשמתעובדים|דרוש ה אנליסט ית עסקי ת לחברת בטוח|תל אביב",
-   "first_seen": "2026-11-17",
-   "last_seen": "2026-11-29",
-   "company_type": "אחר"
-  },
-  {
    "title": "אנליסט.ית מטה וחווית לקוח",
    "company": "מימון ישיר",
    "source": "Drushim",
@@ -3293,7 +3309,7 @@
    "key": "https://drushim.co.il/job/38997123/9ac37094",
    "alt_key": "מימוןישיר|אנליסט ית מטה וחווית לקוח|פתח תקווה",
    "first_seen": "2026-11-06",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3357,7 +3373,7 @@
    "key": "https://drushim.co.il/job/39162879/4019f4ee",
    "alt_key": "מכבידנט|דרוש ה כלכלן ית לחברת מכבידנט|תל אביב",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3389,7 +3405,7 @@
    "key": "https://drushim.co.il/job/38953841/c355000d",
    "alt_key": "abra|digital business analyst|תל אביב",
    "first_seen": "2026-11-03",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3405,7 +3421,7 @@
    "key": "https://drushim.co.il/job/39140041/a627a0de",
    "alt_key": "yesnetכלפתרונות|אנליסט ית פיננסי ת לארגון מוביל בתא 12k|תל אביב",
    "first_seen": "2026-11-19",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3421,7 +3437,7 @@
    "key": "https://drushim.co.il/job/39138065/7594b0c4",
    "alt_key": "מימוןישיר|כלכלן ית למחלקה הכלכלית|פתח תקווה",
    "first_seen": "2026-11-19",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3453,7 +3469,7 @@
    "key": "https://jobmaster.co.il/jobs/checknum.asp?key=9906881",
    "alt_key": "נסטכנולוגיות|data quality analyst|רעננה",
    "first_seen": "2026-11-18",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3469,7 +3485,7 @@
    "key": "https://drushim.co.il/job/39086442/df97d278",
    "alt_key": "עוזתוכנה|analyst soc tier 2|בני ברק",
    "first_seen": "2026-11-18",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "אחר"
   },
   {
@@ -3601,22 +3617,6 @@
    "company_type": "אחר"
   },
   {
-   "title": "Global HR Data & Analytics Specialist",
-   "company": "ADAMA Ltd.",
-   "source": "LinkedIn",
-   "location": "Israel",
-   "experience": "2+ years of experience",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: Tableau, Power BI, Qlik",
-   "url": "https://www.linkedin.com/jobs/view/4488801079",
-   "date_display": "09/11/2026",
-   "date_iso": "2026-11-09",
-   "key": "https://www.linkedin.com/jobs/view/4488801079",
-   "alt_key": "adama|global hr data analytics specialist|israel",
-   "first_seen": "2026-11-09",
-   "last_seen": "2026-11-29",
-   "company_type": "אחר"
-  },
-  {
    "title": "Product Analytics Manager",
    "company": "TytoCare",
    "source": "tytocare.com",
@@ -3640,12 +3640,140 @@
    "experience": "",
    "reason": "כותרת לא סטנדרטית - מהות התפקיד Data Analytics; מילות מפתח בתיאור: Database (מסד/בסיס נתונים)",
    "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8902856",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
    "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8902856",
    "alt_key": "sigmahr|כלכלן ית fp a לחברת מידייה|תל אביב",
    "first_seen": "2026-11-17",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
+   "company_type": "חברת השמה / חסוי"
+  },
+  {
+   "title": "אנליסט /ית מימון פרויקטים (Project Finance Analyst) לחברה יזמית בתחום האנרגיה",
+   "company": "איילת אלבז",
+   "source": "AllJobs",
+   "location": "מספר מקומות פתח תקווה ראש העין רמת השרון הוד השרון הרצליה",
+   "experience": "1 - 4 שנות ניסיון בתחומי הפיננסים",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: Python",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8885304",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8885304",
+   "alt_key": "איילתאלבז|אנליסט ית מימון פרויקטים project finance analyst לחברה יזמית בתחום האנרגיה|פתח תקווה",
+   "first_seen": "2026-11-05",
+   "last_seen": "2026-11-30",
+   "company_type": "חברת השמה / חסוי"
+  },
+  {
+   "title": "אנליסט /ית פיננסי /ת לאגף הכספים",
+   "company": "לין ביכלר",
+   "source": "AllJobs",
+   "location": "תל אביב יפו",
+   "experience": "",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Database (מסד/בסיס נתונים), Querying (שאילתות)",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8864210",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8864210",
+   "alt_key": "ליןביכלר|אנליסט ית פיננסי ת לאגף הכספים|תל אביב",
+   "first_seen": "2026-10-21",
+   "last_seen": "2026-11-30",
+   "company_type": "חברת השמה / חסוי"
+  },
+  {
+   "title": "בוגרים /ות מצטיינים /ות לתפקידי data Analyst",
+   "company": "Experis Academy",
+   "source": "AllJobs",
+   "location": "תל אביב יפו",
+   "experience": "",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8712561",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8712561",
+   "alt_key": "experisacademy|בוגרים ות מצטיינים ות לתפקידי data analyst|תל אביב",
+   "first_seen": "2026-09-26",
+   "last_seen": "2026-11-30",
+   "company_type": "חברת השמה / חסוי"
+  },
+  {
+   "title": "Data Analyst ללא ניסיון",
+   "company": "Experis Academy",
+   "source": "Drushim",
+   "location": "תל אביב",
+   "experience": "ללא נסיון",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI",
+   "url": "https://www.drushim.co.il/job/38355816/d08a02ec/",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://drushim.co.il/job/38355816/d08a02ec",
+   "alt_key": "experisacademy|data analyst ללא ניסיון|תל אביב",
+   "first_seen": "2026-09-26",
+   "last_seen": "2026-11-30",
+   "company_type": "חברת השמה / חסוי"
+  },
+  {
+   "title": "דרושים אקדמאים /יות מצטיינים /ות למשרת data & BI Analyst הזדמנות להשתלב בעולם הדאטה!",
+   "company": "Experis Academy",
+   "source": "AllJobs",
+   "location": "תל אביב יפו",
+   "experience": "אין צורך בניסיון",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8285845",
+   "date_display": "30/11/2026",
+   "date_iso": "2026-11-30",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8285845",
+   "alt_key": "experisacademy|דרושים אקדמאים יות מצטיינים ות למשרת data bi analyst הזדמנות להשתלב בעולם הדאטה|תל אביב",
+   "first_seen": "2026-09-26",
+   "last_seen": "2026-11-30",
+   "company_type": "חברת השמה / חסוי"
+  },
+  {
+   "title": "אנליסט/ית ומפתח/ת מודלים לארגון פיננסי מוביל!",
+   "company": "חסוי",
+   "source": "Drushim",
+   "location": "בני ברק, רמת גן, תל אביב",
+   "experience": "3-4 שנים",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL, Tableau, Querying (שאילתות)",
+   "url": "https://www.drushim.co.il/job/39236903/4f8f0d56/",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://drushim.co.il/job/39236903/4f8f0d56",
+   "alt_key": "חסוי|אנליסט ית ומפתח ת מודלים לארגון פיננסי מוביל|בני ברק",
+   "first_seen": "2026-11-30",
+   "last_seen": "2026-11-30",
+   "company_type": "חברת השמה / חסוי"
+  },
+  {
+   "title": "אנליסט /ית פיננסי /ת לארגון מוביל בת\"א, 12K",
+   "company": "חברה בתחום הייטק / חומרה / תוכנה / סייבר",
+   "source": "AllJobs",
+   "location": "מספר מקומות חולון אור יהודה תל אביב יפו רמת גן פתח תקווה",
+   "experience": "",
+   "reason": "כותרת תואמת; מילות מפתח בתיאור: Database (מסד/בסיס נתונים)",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8864390",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8864390",
+   "alt_key": "חברהבתחוםהייטקחומרהתוכנהסייבר|אנליסט ית פיננסי ת לארגון מוביל בתא 12k|חולון",
+   "first_seen": "2026-10-21",
+   "last_seen": "2026-11-30",
+   "company_type": "חברת השמה / חסוי"
+  },
+  {
+   "title": "דרוש /ה אנליסט /ית אקטואריה אלמנטרי לחברת ביטוח",
+   "company": "Jobs.ai",
+   "source": "AllJobs",
+   "location": "חולון",
+   "experience": "",
+   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL",
+   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8765156",
+   "date_display": "29/11/2026",
+   "date_iso": "2026-11-29",
+   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8765156",
+   "alt_key": "jobsai|דרוש ה אנליסט ית אקטואריה אלמנטרי לחברת ביטוח|חולון",
+   "first_seen": "2026-09-26",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -3661,119 +3789,7 @@
    "key": "https://drushim.co.il/job/39019866/8c3577b8",
    "alt_key": "חסוי|clinical business analyst|נתניה",
    "first_seen": "2026-11-09",
-   "last_seen": "2026-11-29",
-   "company_type": "חברת השמה / חסוי"
-  },
-  {
-   "title": "אנליסט /ית מימון פרויקטים (Project Finance Analyst) לחברה יזמית בתחום האנרגיה",
-   "company": "איילת אלבז",
-   "source": "AllJobs",
-   "location": "מספר מקומות פתח תקווה ראש העין רמת השרון הוד השרון הרצליה",
-   "experience": "1 - 4 שנות ניסיון בתחומי הפיננסים",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: Python",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8885304",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8885304",
-   "alt_key": "איילתאלבז|אנליסט ית מימון פרויקטים project finance analyst לחברה יזמית בתחום האנרגיה|פתח תקווה",
-   "first_seen": "2026-11-05",
-   "last_seen": "2026-11-29",
-   "company_type": "חברת השמה / חסוי"
-  },
-  {
-   "title": "אנליסט /ית פיננסי /ת לאגף הכספים",
-   "company": "לין ביכלר",
-   "source": "AllJobs",
-   "location": "תל אביב יפו",
-   "experience": "",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Database (מסד/בסיס נתונים), Querying (שאילתות)",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8864210",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8864210",
-   "alt_key": "ליןביכלר|אנליסט ית פיננסי ת לאגף הכספים|תל אביב",
-   "first_seen": "2026-10-21",
-   "last_seen": "2026-11-29",
-   "company_type": "חברת השמה / חסוי"
-  },
-  {
-   "title": "דרוש /ה אנליסט /ית אקטואריה אלמנטרי לחברת ביטוח",
-   "company": "Jobs.ai",
-   "source": "AllJobs",
-   "location": "חולון",
-   "experience": "",
-   "reason": "וריאציה של כותרת אנליטית; מילות מפתח בתיאור: SQL",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8765156",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8765156",
-   "alt_key": "jobsai|דרוש ה אנליסט ית אקטואריה אלמנטרי לחברת ביטוח|חולון",
-   "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
-   "company_type": "חברת השמה / חסוי"
-  },
-  {
-   "title": "בוגרים /ות מצטיינים /ות לתפקידי data Analyst",
-   "company": "Experis Academy",
-   "source": "AllJobs",
-   "location": "תל אביב יפו",
-   "experience": "",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8712561",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8712561",
-   "alt_key": "experisacademy|בוגרים ות מצטיינים ות לתפקידי data analyst|תל אביב",
-   "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
-   "company_type": "חברת השמה / חסוי"
-  },
-  {
-   "title": "Data Analyst ללא ניסיון",
-   "company": "Experis Academy",
-   "source": "Drushim",
-   "location": "תל אביב",
-   "experience": "ללא נסיון",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI",
-   "url": "https://www.drushim.co.il/job/38355816/d08a02ec/",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://drushim.co.il/job/38355816/d08a02ec",
-   "alt_key": "experisacademy|data analyst ללא ניסיון|תל אביב",
-   "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
-   "company_type": "חברת השמה / חסוי"
-  },
-  {
-   "title": "דרושים אקדמאים /יות מצטיינים /ות למשרת data & BI Analyst הזדמנות להשתלב בעולם הדאטה!",
-   "company": "Experis Academy",
-   "source": "AllJobs",
-   "location": "תל אביב יפו",
-   "experience": "אין צורך בניסיון",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: SQL, Power BI",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8285845",
-   "date_display": "27/11/2026",
-   "date_iso": "2026-11-27",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8285845",
-   "alt_key": "experisacademy|דרושים אקדמאים יות מצטיינים ות למשרת data bi analyst הזדמנות להשתלב בעולם הדאטה|תל אביב",
-   "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
-   "company_type": "חברת השמה / חסוי"
-  },
-  {
-   "title": "אנליסט /ית פיננסי /ת לארגון מוביל בת\"א, 12K",
-   "company": "חברה בתחום הייטק / חומרה / תוכנה / סייבר",
-   "source": "AllJobs",
-   "location": "מספר מקומות חולון אור יהודה תל אביב יפו רמת גן פתח תקווה",
-   "experience": "",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: Database (מסד/בסיס נתונים)",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8864390",
-   "date_display": "26/11/2026",
-   "date_iso": "2026-11-26",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8864390",
-   "alt_key": "חברהבתחוםהייטקחומרהתוכנהסייבר|אנליסט ית פיננסי ת לארגון מוביל בתא 12k|חולון",
-   "first_seen": "2026-10-21",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -3821,7 +3837,7 @@
    "key": "https://drushim.co.il/job/38355778/7b681aa5",
    "alt_key": "experisacademy|junior bi analyst בוגרי תואר|תל אביב",
    "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -3837,7 +3853,7 @@
    "key": "https://drushim.co.il/job/38355797/0a8f5ddd",
    "alt_key": "experisacademy|הפכו ל data bi experts לא נדרש ניסיון|תל אביב",
    "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -3853,7 +3869,7 @@
    "key": "https://www.linkedin.com/jobs/view/4484634824",
    "alt_key": "gotfriends|data analyst|center",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -3901,7 +3917,7 @@
    "key": "https://drushim.co.il/job/38704029/b938ca6b",
    "alt_key": "חסוי|senior data analyst העסקה ישירה עי הלקוח|רעננה",
    "first_seen": "2026-11-02",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -3933,7 +3949,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493785363",
    "alt_key": "jobgether|data analyst identification accuracy|israel",
    "first_seen": "2026-11-24",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -3949,7 +3965,7 @@
    "key": "https://www.linkedin.com/jobs/view/4493713119",
    "alt_key": "jobgether|senior business analyst m a|israel",
    "first_seen": "2026-11-23",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -3981,7 +3997,7 @@
    "key": "https://drushim.co.il/job/38971910/56025b6d",
    "alt_key": "חסוי|לקבוצת אדלר חומסקי דרוש ה אנליסט ית מנוסה|תל אביב",
    "first_seen": "2026-11-04",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -3997,7 +4013,7 @@
    "key": "https://drushim.co.il/job/38322243/96122917",
    "alt_key": "experisacademy|junior data analyst לאקדמאים עם ראש אנליטי|תל אביב",
    "first_seen": "2026-09-26",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -4045,7 +4061,7 @@
    "key": "https://drushim.co.il/job/38805185/5384c952",
    "alt_key": "ליןביכלרראשי|אנליסט ית פיננסי ת לאגף הכספים|תל אביב",
    "first_seen": "2026-10-21",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -4257,38 +4273,6 @@
    "company_type": "חברת השמה / חסוי"
   },
   {
-   "title": "Financial Analyst",
-   "company": "Nisha Pro",
-   "source": "LinkedIn",
-   "location": "Tel Aviv District, Israel",
-   "experience": "5+ years of experience",
-   "reason": "כותרת תואמת; מילות מפתח בתיאור: Tableau, Power BI",
-   "url": "https://www.linkedin.com/jobs/view/4487130873",
-   "date_display": "09/11/2026",
-   "date_iso": "2026-11-09",
-   "key": "https://www.linkedin.com/jobs/view/4487130873",
-   "alt_key": "nishapro|financial analyst|tel aviv",
-   "first_seen": "2026-11-10",
-   "last_seen": "2026-11-17",
-   "company_type": "חברת השמה / חסוי"
-  },
-  {
-   "title": "למטה של חברה מובילה דרוש /ה כלכלן /ית",
-   "company": "דנאל משאבי אנוש בע\"מ- ראשל\"צ",
-   "source": "AllJobs",
-   "location": "גבעת שמואל",
-   "experience": "",
-   "reason": "כותרת לא סטנדרטית - מהות התפקיד Data Analytics; מילות מפתח בתיאור: Database (מסד/בסיס נתונים)",
-   "url": "https://www.alljobs.co.il/Search/UploadSingle.aspx?JobID=8815311",
-   "date_display": "09/11/2026",
-   "date_iso": "2026-11-09",
-   "key": "https://alljobs.co.il/Search/UploadSingle.aspx?JobID=8815311",
-   "alt_key": "דנאלמשאביאנושראשלצ|למטה של חברה מובילה דרוש ה כלכלן ית|גבעת שמואל",
-   "first_seen": "2026-09-26",
-   "last_seen": "2026-11-10",
-   "company_type": "חברת השמה / חסוי"
-  },
-  {
    "title": "Quantitative Analyst",
    "company": "לא צוין במקור",
    "source": "lsports.eu",
@@ -4349,7 +4333,7 @@
    "key": "https://sqlink.com/career/bidbabig-data/data-analyst",
    "alt_key": "לאצויןבמקור|data analyst|לא ידוע דורש אימות",
    "first_seen": "2026-10-21",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -4365,7 +4349,7 @@
    "key": "https://sqlink.com/career/bidbabig-data/product-analyst",
    "alt_key": "לאצויןבמקור|product analyst|לא ידוע דורש אימות",
    "first_seen": "2026-10-21",
-   "last_seen": "2026-11-29",
+   "last_seen": "2026-11-30",
    "company_type": "חברת השמה / חסוי"
   },
   {
@@ -4433,15 +4417,8 @@
    "company_type": "חברת השמה / חסוי"
   }
  ],
- "last_sent_date": "2026-11-29",
+ "last_sent_date": "2026-11-30",
  "history": [
-  {
-   "date": "2026-10-01",
-   "sent_at": "10:00:03",
-   "new": 5,
-   "cumulative": 225,
-   "links": 584
-  },
   {
    "date": "2026-10-02",
    "sent_at": "10:00:04",
@@ -4853,6 +4830,13 @@
    "sent_at": "10:00:02",
    "new": 1,
    "cumulative": 277,
+   "links": 659
+  },
+  {
+   "date": "2026-11-30",
+   "sent_at": "10:00:02",
+   "new": 7,
+   "cumulative": 276,
    "links": 659
   }
  ]
