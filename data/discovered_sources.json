@@ -1909,5 +1909,19 @@
   "company": "",
   "via": "https://coralogix.com/careers/",
   "found_on": "2026-11-25"
+ },
+ {
+  "kind": "comeet",
+  "slug": "https://www.comeet.com/jobs/audiocodes/85.004",
+  "company": "",
+  "via": "https://www.audiocodes.com/careers",
+  "found_on": "2026-12-02"
+ },
+ {
+  "kind": "ashby",
+  "slug": "verint",
+  "company": "",
+  "via": "https://www.verint.com/careers/",
+  "found_on": "2026-12-02"
  }
 ]
