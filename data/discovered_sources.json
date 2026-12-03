@@ -1923,5 +1923,19 @@
   "company": "",
   "via": "https://www.verint.com/careers/",
   "found_on": "2026-12-02"
+ },
+ {
+  "kind": "ashby",
+  "slug": "1password",
+  "company": "1Password",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-03"
+ },
+ {
+  "kind": "smartrecruiters",
+  "slug": "tapi",
+  "company": "TAPI",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-03"
  }
 ]
