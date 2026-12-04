@@ -1,0 +1,13 @@
+# 2026-12-04: לוחות משרות שמאחורי אתרי קריירה שהסוכן לא הצליח לקרוא
+# אלטשולר שחם - לוח ב-AdamTotal (מקושר מהעמוד https://www.as-invest.co.il/about/career/)
+https://career.adamtotal.co.il?token=1EB6B34D-8783-4AD3-8SS80-7FA0CFA5DFC8
+# מגדל - לוח ב-AdamTotal (הכפתור "משרות" ב-https://www.migdal.co.il/about/jobs מפנה אליו)
+https://career.adamtotal.co.il/?token=6C91E014-E0F6-4DE7-8270-E235245BD569
+# Gett - לוח ב-Comeet (מוטמע בעמוד https://www.gett.com/careers/ שחוסם את הסוכן)
+https://www.comeet.com/jobs/gett/A0.002
+# SentinelOne - לוח ב-Greenhouse (העמוד https://www.sentinelone.com/jobs/ מחזיר 429)
+https://job-boards.greenhouse.io/sentinellabs
+# Intel - Workday (העמוד jobs.intel.com מחזיר 403)
+https://intel.wd1.myworkdayjobs.com/External
+# ישראכרט - אתר הקריירה החדש (marketing.isracard.co.il/careershome מפנה אליו)
+https://www.isracard.co.il/career

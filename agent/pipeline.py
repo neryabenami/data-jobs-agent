@@ -45,7 +45,8 @@ def read_user_links():
 
 
 SHARED_HOSTS_RE = re.compile(r"comeet\.com|comeet\.co|greenhouse\.io|lever\.co|ashbyhq\.com|workable\.com|"
-                             r"smartrecruiters\.com|myworkdayjobs\.com|jobvite\.com|zohorecruit\.com|pinpointhq\.com")
+                             r"smartrecruiters\.com|myworkdayjobs\.com|jobvite\.com|zohorecruit\.com|pinpointhq\.com|"
+                             r"adamtotal\.co\.il")
 
 
 # ----------------------------------------------------------------------------- scanning

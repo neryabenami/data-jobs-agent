@@ -613,6 +613,47 @@ class ComeetDetectionAndAdamTotal(unittest.TestCase):
         self.assertIsNotNone(job, why)
         self.assertEqual(job.url, "https://career.adamtotal.co.il/Jobs/JobDetails?token=abc")
 
+    def test_adamtotal_reads_every_page(self):  # Harel: 82 jobs on 4 pages, only page 1 was read
+        from agent.sources import ScanContext, generic
+
+        def card(i):
+            return (f'<article class="job-card" data-job-title="Data Analyst {i}">'
+                    f'<a class="job-detail-link" href="/Jobs/JobDetails?token=j{i}">לפרטים</a>'
+                    f'<div class="description-text">SQL</div></article>')
+
+        nav = ''.join(f'<a href="/Home/Index?page={p}&token=t">{p}</a>' for p in (1, 2, 3))
+        pages = {1: card(1) + card(2) + nav, 2: card(3) + nav, 3: card(4) + nav}
+        fetched = []
+
+        class FakeHttp:
+            def out_of_time(self):
+                return False
+
+            def get_text(self, url, **kw):
+                fetched.append(url)
+                m = generic.ADAMTOTAL_PAGE_RE.search(url)
+                return pages[int(m.group(1)) if m else 1]
+
+        ctx = ScanContext(FakeHttp(), NOW)
+        generic.crawl(ctx, "https://career.adamtotal.co.il/?token=t")
+        self.assertEqual([r.title for r in ctx.raw_jobs], [f"Data Analyst {i}" for i in (1, 2, 3, 4)])
+        self.assertEqual(len(fetched), 3)  # page 1 once, then pages 2 and 3 - never twice
+
+    def test_several_adamtotal_boards_are_all_scanned(self):  # Harel, Altshuler Shaham, Migdal
+        with tempfile.TemporaryDirectory() as d:
+            old = C.USER_SOURCES_DIR
+            C.USER_SOURCES_DIR = d
+            try:
+                with open(os.path.join(d, "a.txt"), "w", encoding="utf-8") as f:
+                    f.write("https://career.adamtotal.co.il/?token=harel\n"
+                            "https://career.adamtotal.co.il?token=altshuler\n"
+                            "https://career.adamtotal.co.il/?token=harel\n")
+                links = pipeline.read_user_links()
+            finally:
+                C.USER_SOURCES_DIR = old
+        self.assertEqual(links, ["https://career.adamtotal.co.il/?token=harel",
+                                 "https://career.adamtotal.co.il?token=altshuler"])
+
 
 if __name__ == "__main__":
     unittest.main()

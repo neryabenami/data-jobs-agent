@@ -222,12 +222,36 @@ def crawl(ctx, url, method="סריקה כללית של עמוד (HTML / JSON-LD)
         st.partial(f"{fails} עמודי משרה לא נטענו")
 
 
+ADAMTOTAL_MAX_PAGES = 20
+ADAMTOTAL_PAGE_RE = re.compile(r"[?&]page=(\d+)")
+
+
+def _adamtotal_pages(ctx, url, soup, st):
+    """The board's first page plus every further page it links to ("?page=2&token=...")."""
+    pages, seen, queue = [soup], {1}, [soup]
+    while queue and len(pages) < ADAMTOTAL_MAX_PAGES:
+        cur = queue.pop(0)
+        for a in cur.select('a[href*="page="]'):
+            m = ADAMTOTAL_PAGE_RE.search(a["href"])
+            if not m or int(m.group(1)) in seen:
+                continue
+            seen.add(int(m.group(1)))
+            try:
+                nxt = BeautifulSoup(ctx.http.get_text(urljoin(url, a["href"])), "lxml")
+            except FetchError as e:
+                st.partial(f"עמוד {m.group(1)} לא נטען: {e}")
+                continue
+            pages.append(nxt)
+            queue.append(nxt)
+    return pages
+
+
 def _scan_adamtotal(ctx, url, soup, site, st):
     """career.adamtotal.co.il: job cards with title, area and the full description (no posting date)."""
     logo = soup.select_one(".job-card-logo img[alt]")
     company = re.sub(r"^לוגו\s+", "", logo["alt"]).split(",")[0].strip() if logo else ""
     company = company or site
-    cards = soup.select("article.job-card")
+    cards = [c for page in _adamtotal_pages(ctx, url, soup, st) for c in page.select("article.job-card")]
     if not cards:
         st.partial("לא נמצאו משרות בעמוד Adam Total")
     for card in cards:
