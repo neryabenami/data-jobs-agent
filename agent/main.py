@@ -85,7 +85,7 @@ def run(args):
                                                                getattr(ctx, "company_types", {}))
 
     report = os.path.join(C.REPORTS_DIR, f"jobs_report_{today.isoformat()}.xlsx")
-    excel.build(report, new_jobs, cumulative, ctx.statuses)
+    excel.build(report, new_jobs, cumulative)
     excel.verify(report, len(new_jobs))
 
     summary = [f"## דוח {today}", f"- משרות גולמיות שנבדקו: {len(ctx.raw_jobs)}",

@@ -1,24 +1,19 @@
-"""Section 11: the .xlsx report with exactly 4 sheets."""
+"""Section 11: the .xlsx report with exactly 2 sheets (new jobs, cumulative list)."""
 import os
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill, Border, Side
 from openpyxl.utils import get_column_letter
 
-SHEETS = ["משרות חדשות", "רשימה מצטברת", "מצב המקורות", "מקורות ייחודיים"]
+SHEETS = ["משרות חדשות", "רשימה מצטברת"]
 JOB_HEADERS = ["תפקיד", "סוג חברה", "חברה", "מקור", "מיקום", "ניסיון", "סיבה להתאמה", "קישור ישיר למשרה",
                "תאריך פרסום המשרה"]
 JOB_WIDTHS = [38, 20, 24, 18, 24, 22, 60, 55, 22]
 LINK_COL = JOB_HEADERS.index("קישור ישיר למשרה") + 1
-SOURCE_HEADERS = ["מקור / קישור שנסרק", "אתר", "שיטת איסוף", "סטטוס", "תיאור שגיאה",
-                  "מספר משרות רלוונטיות שחולצו"]
-SOURCE_WIDTHS = [70, 26, 40, 12, 50, 16]
-UNIQUE_HEADERS = ["שם האתר"]
 
 HEADER_FILL = PatternFill("solid", fgColor="1F4E78")
 HEADER_FONT = Font(bold=True, color="FFFFFF")
 LINK_FONT = Font(color="0563C1", underline="single")
-STATUS_FILL = {"הצלחה": "E2EFDA", "חלקי": "FFF2CC", "נכשל": "F8CBAD", "לא נגיש": "F8CBAD"}
 THIN = Border(bottom=Side(style="thin", color="D9D9D9"))
 
 
@@ -53,49 +48,20 @@ def _jobs(ws, jobs):
         ws.auto_filter.ref = f"A1:{get_column_letter(len(JOB_HEADERS))}{ws.max_row}"
 
 
-def build(path, new_jobs, cumulative, statuses):
+def build(path, new_jobs, cumulative):
     wb = Workbook()
     ws_new = wb.active
     ws_new.title = SHEETS[0]
     _jobs(ws_new, new_jobs)
     _jobs(wb.create_sheet(SHEETS[1]), cumulative)
 
-    ws_src = wb.create_sheet(SHEETS[2])
-    _sheet(ws_src, SOURCE_HEADERS, SOURCE_WIDTHS)
-    for s in statuses:
-        ws_src.append([s.url, s.site, s.method, s.status, s.error, s.count])
-        r = ws_src.max_row
-        if s.url.startswith("http"):
-            ws_src.cell(row=r, column=1).hyperlink = s.url
-            ws_src.cell(row=r, column=1).font = LINK_FONT
-        ws_src.cell(row=r, column=4).fill = PatternFill("solid", fgColor=STATUS_FILL.get(s.status, "FFFFFF"))
-        ws_src.cell(row=r, column=5).alignment = Alignment(wrap_text=True, vertical="top")
-    if ws_src.max_row > 1:
-        ws_src.auto_filter.ref = f"A1:F{ws_src.max_row}"
-
-    ws_u = wb.create_sheet(SHEETS[3])
-    _sheet(ws_u, UNIQUE_HEADERS, [40])
-    for name in unique_sites(statuses):
-        ws_u.append([name])
-
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     wb.save(path)
     return path
 
 
-def unique_sites(statuses):
-    """Sites that actually took part in the scan (at least one link scanned successfully or partially)."""
-    seen = {}
-    for s in statuses:
-        if s.site.startswith(("Bing", "גילוי")):
-            continue  # discovery tools find sources; they are not job sources themselves
-        if s.status in ("הצלחה", "חלקי") and s.site and not s.error.startswith("לא נסרק"):
-            seen.setdefault(s.site.lower(), s.site)
-    return sorted(seen.values(), key=str.lower)
-
-
 def verify(path, expected_new):
-    """Sanity check before sending (section 12.3): real xlsx, exactly the 4 sheets, row counts match."""
+    """Sanity check before sending (section 12.3): real xlsx, exactly the 2 sheets, row counts match."""
     wb = load_workbook(path, read_only=True)
     names = wb.sheetnames
     if names != SHEETS:

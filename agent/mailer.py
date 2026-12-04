@@ -38,7 +38,7 @@ def body_html(day, new_jobs, cumulative, statuses, removed):
 <li><b>ברשימה המצטברת:</b> {len(cumulative)} (הוסרו {removed} משרות ישנות מ-20 ימים)</li>
 <li><b>קישורים שנסרקו:</b> {len(statuses)} (הצלחה {ok}, חלקי {partial}, נכשל/לא נגיש {failed})</li>
 </ul>
-<p>כל המשרות מופיעות בקובץ ה-Excel המצורף (4 לשוניות).</p>
+<p>כל המשרות מופיעות בקובץ ה-Excel המצורף (2 לשוניות: משרות חדשות ורשימה מצטברת).</p>
 </div>"""
 
 

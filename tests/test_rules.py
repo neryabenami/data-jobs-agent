@@ -220,21 +220,17 @@ class Cumulative(unittest.TestCase):
 
 
 class ExcelFile(unittest.TestCase):
-    def test_four_sheets(self):
+    def test_two_sheets(self):
         j, _, _ = pipeline.evaluate(raw(), NOW)
-        sts = [SourceStatus("https://a.com/x", "A", "m", count=1), SourceStatus("https://a.com/y", "A", "m"),
-               SourceStatus("https://b.com", "B", "m", status="נכשל", error="HTTP 403")]
         with tempfile.TemporaryDirectory() as d:
-            p = excel.build(os.path.join(d, "r.xlsx"), [j], [j], sts)
+            p = excel.build(os.path.join(d, "r.xlsx"), [j], [j])
             self.assertTrue(excel.verify(p, 1))
             from openpyxl import load_workbook
             wb = load_workbook(p)
-            self.assertEqual(wb.sheetnames, ["משרות חדשות", "רשימה מצטברת", "מצב המקורות", "מקורות ייחודיים"])
+            self.assertEqual(wb.sheetnames, ["משרות חדשות", "רשימה מצטברת"])  # no source-status tabs
             self.assertEqual([c.value for c in wb["משרות חדשות"][1]], excel.JOB_HEADERS)
-            self.assertEqual(wb["מצב המקורות"].max_row, 4)          # every scanned link is a row
-            self.assertEqual([r[0].value for r in wb["מקורות ייחודיים"].iter_rows(min_row=2)], ["A"])  # dedup
             # empty "new jobs" still produces a valid file with headers only
-            p2 = excel.build(os.path.join(d, "r2.xlsx"), [], [j], sts)
+            p2 = excel.build(os.path.join(d, "r2.xlsx"), [], [j])
             self.assertTrue(excel.verify(p2, 0))
 
 
@@ -413,7 +409,7 @@ class CompanyTypeColumn(unittest.TestCase):
         j, _, _ = pipeline.evaluate(raw(), NOW)
         j.company_type = CT.HITECH
         with tempfile.TemporaryDirectory() as d:
-            p = excel.build(os.path.join(d, "r.xlsx"), [j], [j], [SourceStatus("https://a.com", "A", "m")])
+            p = excel.build(os.path.join(d, "r.xlsx"), [j], [j])
             wb = load_workbook(p)
             for name in ("משרות חדשות", "רשימה מצטברת"):
                 ws = wb[name]
@@ -423,7 +419,6 @@ class CompanyTypeColumn(unittest.TestCase):
                 self.assertEqual(ws["B2"].value, CT.HITECH)
                 self.assertEqual(ws.freeze_panes, "C2")
                 self.assertEqual(ws.cell(row=2, column=8).hyperlink.target, j.url)
-            self.assertEqual(wb["מצב המקורות"].freeze_panes, "A2")  # source tabs unchanged
 
 
 class PrivacyNoticeKeywords(unittest.TestCase):
