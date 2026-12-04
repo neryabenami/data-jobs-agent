@@ -9,7 +9,7 @@ from .. import dates, rules
 from ..models import RawJob
 from ..net import FetchError
 from ..textutil import find_jsonld_jobposting, html_to_text, jsonld_location, main_content_text, site_name
-from . import ats, israeli_boards
+from . import ats, company_sites, israeli_boards
 
 SECRET_TLV_NAME = "Secret Tel Aviv"
 SECRET_TLV_URL = "https://jobs.secrettelaviv.com/"
@@ -138,6 +138,14 @@ def crawl(ctx, url, method="סריקה כללית של עמוד (HTML / JSON-LD)
     jv = re.search(r"jobs\.jobvite\.com/(?:careers/)?([\w-]+)", url)
     if jv:  # the search page is rendered in JavaScript; the plain job list is not
         url = f"https://jobs.jobvite.com/{jv.group(1)}/jobs"
+    reader = company_sites.reader_for(url)
+    if reader:  # a company site with its own job feed / API (Elbit, Discount, HOT, 555, FIBI)
+        st = ctx.status(url, reader[0], method)
+        if http.out_of_time():
+            st.fail("לא נסרק - הסתיים זמן הסריקה", "חלקי")
+            return
+        reader[1](ctx, url, st)
+        return
 
     st = ctx.status(url, site, method)
     if http.out_of_time():

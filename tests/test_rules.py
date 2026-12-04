@@ -1,4 +1,5 @@
 """Rule tests derived directly from the spec sections 3-12.  Run: python -m unittest discover -s tests -v"""
+import html
 import os
 import sys
 import tempfile
@@ -638,6 +639,76 @@ class ComeetDetectionAndAdamTotal(unittest.TestCase):
         generic.crawl(ctx, "https://career.adamtotal.co.il/?token=t")
         self.assertEqual([r.title for r in ctx.raw_jobs], [f"Data Analyst {i}" for i in (1, 2, 3, 4)])
         self.assertEqual(len(fetched), 3)  # page 1 once, then pages 2 and 3 - never twice
+
+    def test_company_site_readers(self):  # Elbit, Discount (Oracle), HOT, 555, FIBI
+        import json as _json
+        from agent.sources import ScanContext, generic
+        desc = "<p>Analyze data, build dashboards and reports with SQL and Tableau for stakeholders.</p>"
+        oracle_list = {"items": [{"TotalJobsCount": 1, "requisitionList": [
+            {"Id": "77", "Title": "אנליסט/ית נתונים", "PostedDate": "2026-09-20", "PrimaryLocation": "ישראל"}]}]}
+        oracle_job = {"items": [{"ExternalDescriptionStr": desc, "ExternalPostedStartDate": "2026-09-20T10:00:00+00:00",
+                                 "workLocation": [{"TownOrCity": "תל אביב"}]}]}
+        responses = {
+            "elbitsystemscareer.com/cron/jobs.json": [
+                {"jobId": 1, "jobTitle": "Data Analyst", "status": 1, "area": "Sharon", "openDate": "2026-09-20",
+                 "description": html.escape(desc)},
+                {"jobId": 2, "jobTitle": "Data Analyst North", "status": 1, "area": "North", "description": desc}],
+            "recruitingCEJobRequisitions": oracle_list, "recruitingCEJobRequisitionDetails": oracle_job,
+            "MarketingJob/GetJobs": {"data": {"vacanciesDetails": [
+                {"vacancyName": "JB-1", "jobTitle": "Data Analyst", "location": "יקום", "briefDescription": desc},
+                {"vacancyName": "JB-2", "jobTitle": "BI Analyst", "location": "יקום", "briefDescription": desc}]}},
+            "555.co.il": ''.join(
+                f'<div class="filtr-item"><div class="career-title">{t}</div><a class="more-link" id="position_info_{c}">'
+                f'</a><div class="career-extra">{desc}</div></div>'
+                for t, c in [("Data Analyst", "JB-9"), ("Data Analyst", "JB-9"), ("BI Analyst", "JB-8")]),
+            "jobsfibi": '<ul class="article-references"><li><a href="#section_a1">Data Analyst</a></li></ul>'
+                        f'<div id="section_a1">{desc}</div>',
+            "jobsmataf": '<ul class="article-references"></ul>',
+        }
+
+        class FakeResp:
+            def __init__(self, data):
+                self.data = data
+
+            def json(self):
+                return self.data
+
+        class FakeHttp:
+            def out_of_time(self):
+                return False
+
+            def _find(self, url):
+                return next(v for k, v in responses.items() if k in url)
+
+            def get_json(self, url, **kw):
+                return self._find(url)
+
+            def get_text(self, url, **kw):
+                v = self._find(url)
+                return v if isinstance(v, str) else _json.dumps(v)
+
+            def post(self, url, **kw):
+                return FakeResp(self._find(url))
+
+        ctx = ScanContext(FakeHttp(), NOW)
+        for link in ["https://elbitsystemscareer.com/", "https://www.discountbank.co.il/jobs/#he/sites/CX_3001",
+                     "https://www.hot.net.il/heb/careersearch/", "https://www.555.co.il/about/career.html#jobs",
+                     "https://www.fibi.co.il/private/general/about/jobs/"]:
+            generic.crawl(ctx, link)
+        self.assertTrue(all(s.status == "הצלחה" for s in ctx.statuses), [(s.site, s.error) for s in ctx.statuses])
+        got = {(r.source, r.title): r for r in ctx.raw_jobs}
+        self.assertEqual(len(ctx.raw_jobs), 8)  # the 555 job listed twice is read once
+        self.assertEqual(len({pipeline.job_keys(pipeline.evaluate(r, NOW)[0])[0] for r in ctx.raw_jobs
+                              if r.source != "Elbit Systems" or r.location != "צפון"}), 7)
+        self.assertEqual(got[("Elbit Systems", "Data Analyst")].url, "https://elbitsystemscareer.com/job/?jid=1")
+        self.assertIn("dashboards", got[("Elbit Systems", "Data Analyst")].description)  # escaped HTML decoded
+        self.assertEqual(pipeline.evaluate(got[("Elbit Systems", "Data Analyst North")], NOW)[1],
+                         "מיקום: אזור הצפון / North")
+        for r in ctx.raw_jobs:
+            if r.location != "צפון":
+                job, why, _ = pipeline.evaluate(r, NOW)
+                self.assertIsNotNone(job, (r.source, r.title, why))
+        self.assertEqual(got[("בנק דיסקונט", "אנליסט/ית נתונים")].location, "תל אביב")
 
     def test_several_adamtotal_boards_are_all_scanned(self):  # Harel, Altshuler Shaham, Migdal
         with tempfile.TemporaryDirectory() as d:

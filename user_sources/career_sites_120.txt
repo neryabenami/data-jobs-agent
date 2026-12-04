@@ -29,7 +29,8 @@ https://unity.com/careers/positions
 # 2026-11-14: כתובת חדשה (הישנה החזירה 404)
 https://www.bankhapoalim.co.il/forms/he/jobs-site
 https://www.leumi.co.il/he/Articles/38822
-https://www.discountbank.co.il/DB/private/about-discount/career/
+# 2026-12-04: אתר המשרות של דיסקונט (Oracle). הכתובת הישנה החזירה 404
+https://www.discountbank.co.il/jobs/#he/sites/CX_3001
 https://www.mizrahi-tefahot.co.il/about-mizrahi-tefahot-he/career/
 # 2026-11-14: כתובת חדשה (הישנה החזירה 404)
 https://www.fibi.co.il/private/general/about/jobs/
