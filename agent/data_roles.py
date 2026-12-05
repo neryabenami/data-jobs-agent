@@ -288,6 +288,9 @@ def match(title, description, today):
         return None, "דאטה: אין כלי דאטה בתיאור"
     years = min_years(description)
     ceil = ceiling(fam, today)
+    if FAMILIES[fam].get("search") == "junior_only":
+        # junior jobs are fair game up to the junior limit even when the weighted ceiling is lower
+        ceil = max(ceil, float(CFG.get("junior_max_years", 2)))
     if years is not None and years > ceil:
         return None, "דאטה: שנות ניסיון מעל התקרה"
     if FAMILIES[fam].get("search") == "junior_only" and not is_junior_job(title, description, years):

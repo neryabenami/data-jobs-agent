@@ -306,6 +306,11 @@ class DataRoles(unittest.TestCase):
             self.assertEqual(why, reason, title)
         m, why = data_roles.match("Junior Solutions Engineer", DATA_DESC.replace("2+ years", "1 year"), self.TODAY)
         self.assertIsNotNone(m, why)
+        # junior-only families accept up to the junior limit (2 years) even though the weighted ceiling is lower
+        m, why = data_roles.match("Junior Solutions Engineer", DATA_DESC, self.TODAY)
+        self.assertIsNotNone(m, why)
+        m, why = data_roles.match("Junior Solutions Engineer", DATA_DESC.replace("2+ years", "3+ years"), self.TODAY)
+        self.assertEqual(why, "דאטה: שנות ניסיון מעל התקרה")
 
     def test_pipeline_location_finance_bonus_and_cumulative(self):
         dj, why, _ = pipeline.evaluate_data(raw("Data Engineer", DATA_DESC, loc="Rehovot, Israel"), NOW)
