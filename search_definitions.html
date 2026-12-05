@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>הגדרות החיפוש של סוכן המשרות</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eeece8,#161514);--ink:light-dark(#151515,#ebe7e1);--mut:light-dark(#5d5852,#a7a19a);--pan:light-dark(#fff,#211f1d);--line:light-dark(#d4cfc7,#3a3632);--a:light-dark(#1d5fa8,#6aa8f0);--d:light-dark(#b2441f,#ff8a5c);--ok:light-dark(#1f6b45,#5fd39a);--soft:light-dark(#f7e4dd,#3a221c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Segoe UI",Heebo,Arial,sans-serif}
+.wrap{max-width:1180px;margin-inline:auto;padding:28px max(4vw,14px)}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.1;margin:0 0 8px}
+h2{font-size:24px;margin:34px 0 10px;padding-top:14px;border-top:3px solid var(--ink)}
+h3{font-size:18px;margin:20px 0 8px}
+p{margin:0 0 10px;max-width:78ch}
+.mut{color:var(--mut);font-size:14px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);background:var(--pan);padding:6px 13px;border-radius:999px;font-size:14px}
+.pan{background:var(--pan);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.A{border-top:5px solid var(--a)}.D{border-top:5px solid var(--d)}
+.badge{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;color:#fff;vertical-align:middle}
+.bA{background:var(--a)}.bD{background:var(--d)}.bP{background:var(--mut)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--pan);font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:start;vertical-align:top}
+th{background:color-mix(in srgb,var(--pan) 82%,var(--line))}
+th.A{color:var(--a)}th.D{color:var(--d)}
+td.n{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{direction:ltr;unicode-bidi:isolate;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:1px 7px;font-size:13px;white-space:nowrap}
+.tag.he{direction:rtl}
+.bad{background:var(--soft)}
+ul,ol{margin:0;padding-inline-start:20px}li{margin-bottom:4px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.note{border-inline-start:4px solid var(--d);background:var(--pan);padding:10px 14px;border-radius:6px;margin:10px 0}
+@media(max-width:760px){.grid2{grid-template-columns:minmax(0,1fr)}table{font-size:13px}th,td{padding:6px}}
+@media print{body{background:#fff}.nav{display:none}h2{break-before:auto}.pan,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>הגדרות החיפוש של סוכן המשרות</h1>
+<p>שני חיפושים שרצים יחד על אותם מקורות, כל אחד לפי כללים משלו, ושניהם פעילים. <span class="badge bA">אנליסט</span> מחפש משרות Data Analyst. <span class="badge bD">דאטה</span> מחפש משרות פיתוח BI, ‏SQL, ‏ETL, הנדסת נתונים ותפקידים קרובים, ומדרג אותן לפי ציון.</p>
+<p class="mut">עודכן 05/12/2026 לפי הקוד במאגר: חיפוש האנליסט ב-<span class="ltr">agent/config.py</span>, ‏<span class="ltr">agent/rules.py</span> ו-<span class="ltr">agent/pipeline.py</span>. חיפוש הדאטה ב-<span class="ltr">config/data_roles.yaml</span> (כל ההגדרות) וב-<span class="ltr">agent/data_roles.py</span> (הלוגיקה). שני החיפושים מבוססי כללים, בלי מודל שפה ובלי עלות.</p>
+<nav class="nav">
+<a href="#common">משותף לשני החיפושים</a><a href="#compare">השוואה שלב אחר שלב</a><a href="#analyst">אנליסט: פירוט</a><a href="#data">דאטה: פירוט</a><a href="#reasons">סיבות פסילה</a><a href="#out">הפלט</a>
+</nav>
+
+<!-- ============================================================ COMMON -->
+<h2 id="common">משותף לשני החיפושים</h2>
+<div class="grid2">
+<div class="pan">
+<h3 style="margin-top:0">מקורות</h3>
+<ul>
+<li><b>LinkedIn</b>: חיפוש משרות בישראל מהשבועות האחרונים. 21 חיפושים לאנליסט ועוד 11 לדאטה, סך הכול 32.</li>
+<li><b>לוחות ישראליים</b>: דרושים, JobMaster ו-AllJobs עם 21 שאילתות אנליסט ו-15 שאילתות דאטה. ‏GotFriends ו-JobKarov עם 6 שאילתות משותפות.</li>
+<li><b>לוחות גיוס של חברות</b>: Greenhouse, ‏Lever, ‏Ashby, ‏Workable, ‏SmartRecruiters, ‏Comeet, ‏Workday, ‏AdamTotal. ב-Workday מחפשים לפי: analyst, ‏analytics, ‏data, ‏BI, ‏insights, ‏SQL, ‏ETL.</li>
+<li><b>אתרי חברות עם קורא ייעודי</b>: אלביט, דיסקונט, HOT, ביטוח ישיר, הבינלאומי.</li>
+<li><b>הקישורים שלך</b>: כל הקבצים בתיקייה <span class="ltr">user_sources/</span>.</li>
+<li><b>גילוי חברות</b>: הסוכן בודק עד 400 חברות בכל ריצה מול מערכות הגיוס, ומוסיף לוחות שמצא.</li>
+</ul>
+<h3>סינון ראשון כבר במקור</h3>
+<p>כל מקור שומר רק משרה שהכותרת שלה מתאימה לאחד החיפושים: כותרת אנליסט (שלב 1 של האנליסט) או כותרת של אחת מ-12 משפחות הדאטה. את התיאור המלא מושכים רק למשרות האלה.</p>
+</div>
+<div class="pan">
+<h3 style="margin-top:0">מיקום</h3>
+<ul>
+<li><b>מוחרגים</b>: רחובות, ראשון לציון, ירושלים, אזור הצפון (כולל חיפה והקריות), אזור הדרום (כולל אשדוד, באר שבע, אשקלון).</li>
+<li><b>משרה עם כמה מיקומים</b>: נשארת אם לפחות אחד מהם מותר.</li>
+<li><b>"צפון" או "North" לבד</b>: מוחרג.</li>
+<li><b>חו"ל</b>: מוחרג, כולל כותרת שמציינת מדינה אחרת. משרה בלי מיקום נשארת אם ההקשר ישראלי, ואחרת מסומנת "לא ידוע / דורש אימות".</li>
+</ul>
+<h3>תאריך</h3>
+<ul>
+<li><b>20 ימים</b>: נלקח התאריך המאוחר מבין פרסום ועדכון. משרה ישנה יותר נזרקת.</li>
+<li><b>תאריך לא ידוע</b>: המשרה נשארת ומסומנת.</li>
+</ul>
+<h3>תזמון וכפילויות</h3>
+<ul>
+<li><b>ריצה יומית</b> ב-GitHub Actions. הסריקה נעצרת ב-09:40, והמייל יוצא ב-10:00.</li>
+<li><b>כפילויות</b>: משרה מזוהה לפי הקישור, ובנוסף לפי חברה + כותרת + עיר, כדי לא להציג אותה פעמיים מאתרים שונים.</li>
+<li><b>סוג חברה</b>: נקבע לכל משרה (בנקים, ביטוח ופיננסים, הייטק וכו'). בדאטה הוא משפיע גם על הציון.</li>
+</ul>
+</div>
+</div>
+
+<!-- ============================================================ COMPARE -->
+<h2 id="compare">השוואה שלב אחר שלב</h2>
+<div class="scroll">
+<table>
+<thead><tr><th style="width:14%">שלב</th><th class="A">אנליסט</th><th class="D">דאטה</th></tr></thead>
+<tbody>
+<tr><td><b>סדר הבדיקה</b></td>
+<td colspan="2">כל משרה נבדקת קודם בחיפוש האנליסט. משרה שעברה אותו מופיעה רק בלשוניות האנליסט. רק משרה שנפסלה שם נבדקת בחיפוש הדאטה.</td></tr>
+<tr><td><b>1. כותרת</b></td>
+<td>כותרת מרשימה של 82 כותרות באנגלית ו-51 בעברית, או כותרת עם Analyst / אנליסט, או כותרת לא סטנדרטית עם רמז אנליטי (נבדקת לפי מהות בשלב 4).</td>
+<td>כותרת שמתאימה לווריאציה של אחת מ-12 המשפחות. אם כמה מתאימות, הארוכה ביותר קובעת. כותרת שלא שייכת לאף משפחה לא נבדקת.</td></tr>
+<tr><td><b>2. בכירות</b></td>
+<td>לא מסננים. Senior Data Analyst ו-Lead Data Analyst ברשימת הכותרות.</td>
+<td>מילה בכירה בכותרת (Senior, ‏Lead, ‏Head, ראש צוות וכו') פוסלת, עד שהניסיון הרלוונטי במשפחה מגיע ל-5 שנים.</td></tr>
+<tr><td><b>3. תיאור מלא</b></td>
+<td colspan="2">חובה תיאור מלא של המשרה (לפחות 80 תווים). לא מחליטים לפי תקציר.</td></tr>
+<tr><td><b>4. מילת מפתח בתיאור</b></td>
+<td>חובה לפחות אחת: SQL, ‏Tableau, ‏Power BI, ‏Looker, ‏Qlik, ‏Python, ‏Pandas, ‏Database, ‏DWH, ‏BigQuery, ‏Snowflake, ‏Redshift, ‏Teradata (גם בעברית: מסד נתונים, מחסן נתונים, פייתון, שאילתות).</td>
+<td>חובה לפחות כלי דאטה אחד: SQL, ‏BI, ‏DWH, ‏ETL, ‏Power BI, ‏Tableau. זה מונע רעש מכותרות רחבות כמו Integration Engineer.</td></tr>
+<tr><td><b>5. מהות / ניסיון</b></td>
+<td>סופרים סימנים אנליטיים (ניתוח, דשבורד, KPI, תובנות) מול סימנים הנדסיים (pipelines, ‏Spark, ‏Java). תפקידי פיתוח, הנדסה, Data Science, סייבר וניהול מוצר מוחרגים. שנות ניסיון לא מסננות, רק מוצגות.</td>
+<td>אין בדיקת מהות. במקומה: שנות הניסיון המינימליות שבתיאור לא יכולות להיות מעל התקרה של המשפחה. במשפחות "רק ג'וניור" צריך גם סימן ג'וניור.</td></tr>
+<tr><td><b>6. מיקום</b></td><td colspan="2">אותם כללים (ראו "משותף").</td></tr>
+<tr><td><b>7. תאריך</b></td><td colspan="2">אותם כללים: עד 20 ימים.</td></tr>
+<tr><td><b>8. החלטה</b></td>
+<td>עברה את כל השלבים = נכנסת לקובץ. אין ציון ואין דירוג.</td>
+<td>מחושב ציון לפי חוסמים, פערים, כלים מוכרים ובונוס פיננסים. נכנסות רק "להגיש" (75+) ו"מתיחה" (50–74), ממוינות לפי ציון.</td></tr>
+</tbody>
+</table>
+</div>
+
+<!-- ============================================================ ANALYST -->
+<h2 id="analyst"><span class="badge bA">אנליסט</span> פירוט מלא</h2>
+
+<div class="pan A">
+<h3 style="margin-top:0">כותרות באנגלית</h3>
+<div class="tags" id="titlesEn"></div>
+<h3>כותרות בעברית</h3>
+<div class="tags" id="titlesHe"></div>
+<p class="mut" style="margin-top:8px">בעברית כל כותרת מופיעה בזכר, בנקבה ובצורה "/ית". גם וריאציה שלא ברשימה נכנסת, אם יש בה Analyst או אנליסט, בתנאי שבתיאור יש לפחות 3 סימנים אנליטיים ולא יותר סימנים הנדסיים.</p>
+</div>
+
+<div class="grid2">
+<div class="pan A">
+<h3 style="margin-top:0">שאילתות ב-LinkedIn</h3>
+<p>כל הכותרות שברשימה, בקבוצות של 7 עם OR, ועוד:</p>
+<div class="tags" id="liExtra"></div>
+<h3>שאילתות בדרושים, JobMaster ו-AllJobs</h3>
+<div class="tags" id="boardQ"></div>
+<h3>שאילתות ב-GotFriends ו-JobKarov (משותפות לשני החיפושים)</h3>
+<div class="tags" id="genQ"></div>
+</div>
+<div class="pan A">
+<h3 style="margin-top:0">מילות מפתח חובה בתיאור (לפחות אחת)</h3>
+<div class="tags" id="kw"></div>
+<h3>כותרת לא סטנדרטית (בלי Analyst)</h3>
+<p>נכנסת לבדיקה אם יש בה רמז כמו data, ‏BI, ‏insights, ‏reporting, ‏KPI, נתונים, דאטה, תובנות, כלכלן. מתקבלת רק אם בתיאור יש לפחות 5 סימנים אנליטיים, פי 1.5 מההנדסיים, ולא יותר מ-3 הנדסיים.</p>
+<p>לא נכנסת אם בכותרת מופיע: Lead, ‏Head, ‏Director, ‏Manager, ‏Research, ‏Security, ראש צוות, מנהל, חוקר, סייבר.</p>
+</div>
+</div>
+
+<div class="pan A">
+<h3 style="margin-top:0">תפקידים מוחרגים לפי כותרת</h3>
+<div class="tags" id="excl"></div>
+<p class="mut" style="margin-top:8px">כותרת משולבת, כמו "Data Analyst / Data Engineer", מתקבלת רק אם בתיאור יש לפחות 3 סימנים אנליטיים ולא פחות מההנדסיים. משרה שהוחרגה כאן עדיין יכולה להיכנס בחיפוש הדאטה, למשל BI Developer.</p>
+</div>
+
+<div class="grid2">
+<div class="pan A"><h3 style="margin-top:0">סימנים אנליטיים בתיאור</h3><div class="tags" id="anaS"></div></div>
+<div class="pan A"><h3 style="margin-top:0">סימנים הנדסיים בתיאור</h3><div class="tags" id="engS"></div>
+<p class="mut" style="margin-top:8px">כותרת מהרשימה נפסלת רק אם יש 6 סימנים הנדסיים או יותר, ופי 2 מהאנליטיים.</p></div>
+</div>
+
+<!-- ============================================================ DATA -->
+<h2 id="data"><span class="badge bD">דאטה</span> פירוט מלא</h2>
+
+<div class="pan D">
+<h3 style="margin-top:0">פרופיל ותקרה</h3>
+<p>תחילת עבודה כאנליסט: <b>12/2023</b>. ניסיון היום: <b id="yrs"></b> שנים. מרווח: <b>1</b> שנה. משרות Senior נפתחות במשפחה כשהניסיון הרלוונטי בה מגיע ל-<b>5</b>.</p>
+<p>ניסיון רלוונטי = שנים × משקל המשפחה. תקרה = ניסיון רלוונטי + מרווח. החישוב מתעדכן לבד בכל ריצה, כך שהתקרה עולה עם הזמן.</p>
+<p>במשפחות <b>"רק ג'וניור"</b> התקרה היא לפחות <b>שנתיים</b>, גם כשהחישוב נותן פחות. כך משרת ג'וניור שדורשת שנתיים לא נפסלת.</p>
+<div class="scroll"><table>
+<thead><tr><th>משפחה</th><th>וריאציות כותרת</th><th>חיפוש</th><th class="n">משקל</th><th class="n">תקרה היום</th></tr></thead>
+<tbody id="fam"></tbody>
+</table></div>
+<p class="mut" style="margin-top:8px"><b>רחב</b>: כל משרה שהכותרת שלה מתאימה. <b>רק ג'וניור</b>: המשרה נכנסת רק אם בכותרת או בתיאור מופיע Junior, ‏Entry level, ג'וניור, "ללא ניסיון" או "no experience", או שנדרשות עד שנתיים ניסיון.</p>
+</div>
+
+<div class="grid2">
+<div class="pan D">
+<h3 style="margin-top:0">איך מזהים כותרת</h3>
+<ul>
+<li><b>צורת נקבה</b> הופכת לזכר: מפתחת → מפתח, מהנדסת → מהנדס, מיישמת → מיישם, מנהלת → מנהל.</li>
+<li><b>מילות דרג</b> (Senior, ‏Junior, ‏Lead, ‏Mid וכו') מוסרות לפני ההתאמה, ונבדקות בנפרד בשלב הבכירות.</li>
+<li><b>התאמה</b>: הווריאציה צריכה להופיע בכותרת כמילים שלמות. למשל "Senior BI Developer - Finance" מתאימה ל"פיתוח BI".</li>
+</ul>
+<h3>שאילתות ב-LinkedIn</h3>
+<p>כל הווריאציות של כל המשפחות, בקבוצות של 7 עם OR: 11 חיפושים.</p>
+<h3>שאילתות בדרושים, JobMaster ו-AllJobs</h3>
+<div class="tags" id="dataQ"></div>
+</div>
+<div class="pan D">
+<h3 style="margin-top:0">מילים בכירות בכותרת (פוסלות)</h3>
+<div class="tags" id="senior"></div>
+<p class="mut" style="margin-top:6px">"בכיר" נתפס גם בנקבה וברבים (בכירה, בכירים). "ראשת צוות" ו"מנהלת צוות" בנקבה לא נתפסים.</p>
+<h3>כלי דאטה חובה בתיאור (לפחות אחד)</h3>
+<div class="tags" id="dataKw"></div>
+<h3>איך מזהים שנות ניסיון</h3>
+<ul>
+<li><b>תבניות</b>: "3+ years", ‏"2-4 years", ‏"two years", ‏"3 שנות ניסיון", ‏"לפחות 2 שנים", ‏"שנתיים", ‏"שנת ניסיון".</li>
+<li><b>חייב הקשר של ניסיון</b>: המילה experience, ‏background או ניסיון במרחק של עד 80 תווים. "Founded 10 years ago" לא נחשב.</li>
+<li><b>טווח</b> כמו 2-4 נחשב 2. כשיש כמה מספרים, נלקח הנמוך.</li>
+<li><b>לא נמצא מספר</b>: לא פוסלים.</li>
+</ul>
+</div>
+</div>
+
+<div class="pan D">
+<h3 style="margin-top:0">ציון</h3>
+<div class="grid2">
+<div>
+<b>חוסמים, רק כשהם דרישת חובה</b>
+<div class="tags" style="margin:6px 0 10px" id="block"></div>
+<b>פער שאפשר ללמוד, רק כשהוא דרישת חובה</b>
+<div class="tags" style="margin:6px 0 10px" id="learn"></div>
+<b>מעלים ניקוד (בתיאור או בכותרת)</b>
+<div class="tags" style="margin-top:6px" id="plus"></div>
+</div>
+<div>
+<p><b>הנוסחה:</b></p>
+<ul>
+<li>מתחילים מ-80.</li>
+<li>כל חוסם בדרישות החובה: מינוס 30.</li>
+<li>כל פער שאפשר ללמוד בדרישות החובה: מינוס 8.</li>
+<li>כל כלי מוכר שנמצא: פלוס 3, עד פלוס 15.</li>
+<li>סוג חברה "בנקים" או "ביטוח ופיננסים": פלוס 10.</li>
+</ul>
+<p style="margin-top:10px"><b>דוגמה:</b> משרת BI Developer בבנק, עם SQL, ‏Power BI, ‏Excel ו-Snowflake בדרישות החובה. Snowflake הוא פער (מינוס 8). SQL, ‏Power BI, ‏Excel ו-BI הם כלים מוכרים (פלוס 12). הציון: 80 − 8 + 12 + 10 = <b>94</b>, להגיש.</p>
+</div>
+</div>
+<h3>איך מזהים חובה מול יתרון</h3>
+<ul>
+<li><b>שורה או משפט</b> עם Advantage, ‏Nice to have, ‏Plus, ‏Bonus, ‏Preferred, ‏Desirable, יתרון או רצוי נחשבים יתרון.</li>
+<li><b>כותרת קצרה של יתרונות</b> (למשל "Nice to have:" או "יתרונות") הופכת את כל השורות שאחריה ליתרון, עד כותרת של דרישות (Requirements, ‏Qualifications, דרישות, כישורים וכו').</li>
+<li><b>כלי שמופיע רק כיתרון</b> לא מוריד ניקוד. כלי שמופיע לפחות פעם אחת כחובה מוריד.</li>
+<li><b>Python</b>: "Python ברמה גבוהה" (strong / advanced / expert Python) הוא חוסם. כל אזכור אחר של Python הוא פער שאפשר ללמוד. אם יש חוסם, הפער לא נספר פעמיים.</li>
+</ul>
+<div class="scroll" style="margin-top:12px"><table>
+<thead><tr><th>קטגוריה</th><th class="n">ציון</th><th>בקובץ?</th></tr></thead>
+<tbody>
+<tr><td><b style="color:var(--ok)">להגיש</b></td><td class="n">75 ומעלה</td><td>כן, ברקע ירוק</td></tr>
+<tr><td><b style="color:#b07d00">מתיחה</b></td><td class="n">50 עד 74</td><td>כן, ברקע צהוב</td></tr>
+<tr><td><b style="color:var(--d)">לדלג</b></td><td class="n">מתחת ל-50</td><td>לא</td></tr>
+</tbody></table></div>
+</div>
+
+<div class="note">
+<b>מגבלות ידועות בחיפוש הדאטה:</b>
+<ul>
+<li><b>בלי מודל שפה</b>: שיוך לפי כותרת בלבד. משרה עם כותרת לא ברורה, למשל "מפתח/ת DATA להחלפה לחל"ד", עלולה לא להשתייך לאף משפחה.</li>
+<li><b>"ניסיון במה"</b>: הכללים לא מבדילים בין "3 שנות ניסיון בדאטה" ל"3 שנות ניסיון כ-Data Engineer". נלקח המספר הנמוך שבתיאור.</li>
+<li><b>Python בסיסי</b>: נספר כפער שאפשר ללמוד (מינוס 8) לפי קובץ ההגדרות, גם אם כבר יש לך ידע בסיסי. אפשר להוציא אותו מ-<span class="ltr">learnable_gaps</span> בקובץ ה-YAML.</li>
+<li><b>זמן סריקה</b>: השאילתות של הדאטה מוסיפות כ-11 חיפושים ב-LinkedIn ו-15 בכל לוח ישראלי. אם הזמן נגמר ב-09:40, מקורות אחרונים עלולים להיחתך.</li>
+</ul>
+</div>
+
+<!-- ============================================================ REASONS -->
+<h2 id="reasons">סיבות פסילה בחיפוש הדאטה</h2>
+<p>הסיבות האלה נספרות בכל ריצה ומופיעות בסיכום הריצה ב-GitHub Actions.</p>
+<div class="scroll"><table>
+<thead><tr><th>סיבה</th><th>מה זה אומר</th></tr></thead>
+<tbody>
+<tr><td>הכותרת לא שייכת לאף משפחה</td><td>הכותרת לא מתאימה לאף וריאציה.</td></tr>
+<tr><td>כותרת בכירה</td><td>מילה בכירה בכותרת, והניסיון במשפחה מתחת ל-5 שנים.</td></tr>
+<tr><td>תיאור משרה מלא לא זמין</td><td>התיאור קצר מ-80 תווים או לא נשלף.</td></tr>
+<tr><td>אין כלי דאטה בתיאור</td><td>אין SQL, ‏BI, ‏DWH, ‏ETL, ‏Power BI או Tableau.</td></tr>
+<tr><td>שנות ניסיון מעל התקרה</td><td>המספר המינימלי בתיאור גבוה מהתקרה של המשפחה.</td></tr>
+<tr><td>משפחה לג'וניור בלבד</td><td>משפחה "רק ג'וניור" בלי סימן ג'וניור ובלי דרישה של עד שנתיים.</td></tr>
+<tr><td>מיקום: …</td><td>מיקום מוחרג או חו"ל.</td></tr>
+<tr><td>ישנה מ-20 ימים</td><td>התאריך הרלוונטי עבר את 20 הימים.</td></tr>
+<tr><td>ציון "לדלג"</td><td>עברה את כל הסינונים אבל הציון מתחת ל-50, ולכן לא נכנסת לקובץ.</td></tr>
+</tbody></table></div>
+
+<!-- ============================================================ OUTPUT -->
+<h2 id="out">הפלט: קובץ Excel עם 4 לשוניות</h2>
+<div class="scroll"><table>
+<thead><tr><th>לשונית</th><th>מה יש בה</th><th>עמודות</th></tr></thead>
+<tbody>
+<tr><td><span class="badge bA">חדשות אנליסט</span></td><td>משרות אנליסט שנמצאו היום ולא הופיעו קודם.</td><td rowspan="2">תפקיד, סוג חברה, חברה, מקור, מיקום, ניסיון, סיבה להתאמה, קישור ישיר למשרה, תאריך פרסום המשרה</td></tr>
+<tr><td><span class="badge bA">מצטבר אנליסט</span></td><td>כל משרות האנליסט מ-20 הימים האחרונים.</td></tr>
+<tr><td><span class="badge bD">חדשות דאטה</span></td><td>משרות דאטה שנמצאו היום, ממוינות לפי ציון.</td><td rowspan="2">תפקיד, ציון, קטגוריה, משפחה, סוג חברה, חברה, מקור, מיקום, ניסיון, סיבה להתאמה, מה חסר, קישור ישיר למשרה, תאריך פרסום המשרה</td></tr>
+<tr><td><span class="badge bD">מצטבר דאטה</span></td><td>כל משרות הדאטה מ-20 הימים האחרונים, ממוינות לפי ציון.</td></tr>
+</tbody></table></div>
+<ul style="margin-top:10px">
+<li><b>סיבה להתאמה</b> בדאטה: המשפחה, הכלים המוכרים שנמצאו, שנות הניסיון שנדרשו והתקרה.</li>
+<li><b>מה חסר</b>: "חוסם: …" ו"ללמוד: …" לפי מה שנמצא בדרישות החובה.</li>
+<li><b>במייל</b>: שני מספרים נפרדים של משרות חדשות, גם בנושא המייל. לכל חיפוש רשימה מצטברת נפרדת.</li>
+</ul>
+
+</div>
+
+<script>
+{
+const TITLES_EN=["Data Analyst","Senior Data Analyst","Junior Data Analyst","Lead Data Analyst","Data Analytics Analyst","Data & Analytics Analyst","Data and Analytics Analyst","Analytics Analyst","BI Analyst","Business Intelligence Analyst","BI Data Analyst","Business Data Analyst","Business Analytics Analyst","Business Analyst","Product Data Analyst","Product Analyst","Product Analytics Analyst","Marketing Data Analyst","Marketing Analyst","Marketing Analytics Analyst","Growth Data Analyst","Growth Analyst","Growth Analytics Analyst","Digital Data Analyst","Digital Analyst","Digital Analytics Analyst","Web Analyst","Web Analytics Analyst","Performance Analyst","Performance Data Analyst","Business Performance Analyst","CRM Analyst","CRM Data Analyst","Customer Analyst","Customer Data Analyst","Customer Analytics Analyst","Customer Insights Analyst","Operations Analyst","Operations Data Analyst","Operational Analyst","Operational Data Analyst","Sales Analyst","Sales Data Analyst","Sales Analytics Analyst","Revenue Analyst","Revenue Data Analyst","Revenue Analytics Analyst","Financial Analyst","Financial Data Analyst","Risk Analyst","Risk Data Analyst","Risk Analytics Analyst","Fraud Analyst","Fraud Data Analyst","Fraud Analytics Analyst","Credit Analyst","Credit Data Analyst","Credit Risk Analyst","Retail Analyst","Retail Data Analyst","Pricing Analyst","Pricing Data Analyst","Monetization Analyst","Monetization Data Analyst","Insights Analyst","Data Insights Analyst","Business Insights Analyst","Research Analyst","Data Research Analyst","Strategy Analyst","Strategic Data Analyst","Decision Analyst","Decision Analytics Analyst","Experimentation Analyst","Experiment Analyst","Funnel Analyst","Conversion Analyst","Conversion Data Analyst","Retention Analyst","Retention Data Analyst","User Acquisition Analyst","UA Analyst"];
+const TITLES_HE=["דאטה אנליסט/ית","אנליסט/ית דאטה","אנליסט/ית נתונים","אנליסט/ית BI","אנליסט/ית בינה עסקית","אנליסט/ית עסקי/ת","אנליסט/ית מוצר","אנליסט/ית שיווק","אנליסט/ית דיגיטל","אנליסט/ית ביצועים","אנליסט/ית ביצועים עסקיים","אנליסט/ית CRM","אנליסט/ית לקוחות","אנליסט/ית תפעול","אנליסט/ית מכירות","אנליסט/ית הכנסות","אנליסט/ית פיננסי/ת","אנליסט/ית סיכונים","אנליסט/ית אשראי","אנליסט/ית הונאות","אנליסט/ית תמחור","אנליסט/ית אסטרטגיה","אנליסט/ית מחקר","אנליסט/ית תובנות"];
+const LI_EXTRA=["analyst","analytics","אנליסט","אנליסטית","אנליסט/ית"];
+const BOARD_Q=["data analyst","analyst","BI analyst","business analyst","product analyst","marketing analyst","business intelligence","analytics","insights analyst","risk analyst","fraud analyst","operations analyst","financial analyst","sales analyst","אנליסט","אנליסטית","אנליסט נתונים","דאטה אנליסט","אנליסט BI","אנליסט עסקי","בינה עסקית"];
+const GEN_Q=["data analyst","analyst","אנליסט","BI","BI developer","data engineer"];
+const KW=["SQL","SQL Queries","Querying","Tableau","Power BI","Looker","Qlik","Python","Pandas","Database","Data Warehouse","DWH","BigQuery","Snowflake","Redshift","Teradata","מסד / בסיס נתונים","מחסן נתונים","פייתון","שאילתות"];
+const EXCL=["Data Engineer","Analytics Engineer","Software Engineer","Backend / Frontend / Full Stack","Machine Learning Engineer","Data Scientist","DBA","BI Developer","ETL Developer","Data Architect","Software Developer","AI Engineer / Developer / Researcher","Research / Applied Scientist","BI Engineer","Data Platform","Data Infrastructure","Analytics / BI / Solutions Architect","Security / SOC / Cyber Analyst","Malware / Threat Analyst","System(s) Analyst","QA / Test Analyst","Network / IT / Support Analyst","NOC Analyst","Product / Project / Program Manager","Solutions / Sales Engineer","Pre Sales","מהנדס/ת נתונים","מפתח/ת BI / ETL / תוכנה","מדען/ית נתונים","מנתח/ת מערכות","אנליסט סייבר","מנהל/ת מוצר"];
+const ANA=["analysis","analytics","insight","dashboard","report","KPI","metrics","A/B","experiment","trend","visualization","ad-hoc","stakeholder","business question","data-driven","recommendation","SQL","Tableau","Power BI","Looker","Qlik","Excel","funnel","segmentation","forecast","deep dive","ניתוח","תובנות","דוחות","דשבורד","מדדים","אנליזה","הסקת מסקנות","ויזואליזציה","מגמות","המלצות"];
+const ENG=["pipelines","ETL","ELT","Airflow","Spark","Kafka","data infrastructure","data platform","data lake","microservice","backend","frontend","full stack","CI/CD","Kubernetes","Docker","Terraform","Java","Scala","C++","Go","Node.js","React","ML models","deep learning","neural","MLOps","model deployment","SSIS","Informatica","DataStage","software development","production code","distributed systems","פייפליין","פיתוח תהליכי","למידת מכונה","פיתוח תוכנה","תשתיות נתונים"];
+// mirrors config/data_roles.yaml
+const FAM=[
+{he:'פיתוח BI',w:1.0,q:'רחב',v:['BI Developer','Business Intelligence Developer','Power BI Developer','Tableau Developer','BI Engineer','BI Specialist','BI Consultant','מפתח BI','מיישם BI']},
+{he:'פיתוח SQL',w:0.8,q:'רחב',v:['SQL Developer','Database Developer','T-SQL Developer','PL/SQL Developer','Data Developer','מפתח SQL','מפתח DATA','מפתח דאטה']},
+{he:'אינטגרציה',w:0.8,q:'רחב',v:['Data Integration Engineer','Integration Engineer','Integration Specialist','Technical Integration','Data Onboarding','מהנדס אינטגרציה']},
+{he:'הטמעה',w:0.8,q:'רחב',v:['Implementation Engineer','Implementation Specialist','Implementation Consultant','BI Implementation','מיישם','מהנדס הטמעה']},
+{he:'איכות נתונים',w:0.8,q:'רחב',v:['Data Quality Engineer','Data Quality Analyst','Data QA','Data Governance','Data Steward','בקר נתונים']},
+{he:'הנדסת אנליטיקה',w:0.7,q:'רחב',v:['Analytics Engineer','Analytics Developer','BI Data Engineer','Data Modeler','dbt Developer','מהנדס BI']},
+{he:'פיתוח ETL',w:0.4,q:'רחב',v:['ETL Developer','ETL Engineer','DWH Developer','Data Warehouse Developer','SSIS Developer','מפתח ETL','מפתח DWH']},
+{he:'הנדסת נתונים',w:0.4,q:'רחב',v:['Data Engineer','Junior Data Engineer','Data Pipeline Engineer','Data Operations Engineer','מהנדס נתונים','מהנדס דאטה']},
+{he:'מוצר דאטה',w:0.2,q:'ג',v:['Data Product Manager','Product Manager Data','Technical Product Manager','מנהל מוצר דאטה']},
+{he:'פתרונות',w:0.2,q:'ג',v:['Solutions Engineer','Sales Engineer','Pre-Sales Engineer','Solutions Consultant','מהנדס פתרונות']},
+{he:'אוטומציה ו-AI',w:0.2,q:'ג',v:['AI Automation Engineer','Automation Specialist','AI Solutions Developer','RPA Developer','מפתח פתרונות AI']},
+{he:'ניהול פרויקטים',w:0.2,q:'ג',v:['Technical Project Manager','Data Project Manager','IT Project Manager','מנהל פרויקטים טכנולוגיים']}];
+const DATA_Q=["BI developer","Power BI developer","SQL developer","data engineer","ETL developer","DWH developer","analytics engineer","data quality","data integration","BI implementation","מפתח BI","מפתח SQL","מהנדס נתונים","מפתח ETL","מיישם BI"];
+const SENIOR=['Senior','Sr','Snr','Lead','Principal','Staff','Head','Architect','Team Lead','בכיר','ראש צוות','מנהל צוות'];
+const DATA_KW=['SQL','BI','DWH','ETL','Power BI','Tableau'];
+const BLOCK=['Scala','Java','Spark','Kafka','Kubernetes','Terraform','Airflow','Python ברמה גבוהה','ניסיון בפיתוח תוכנה'];
+const PLUS=['SQL','Power BI','DAX','Tableau','Excel','Stored Procedures','Data Quality','BI','DWH','SSIS','Junior','ג׳וניור','Entry level'];
+const LEARN=['ETL','dbt','BigQuery','Snowflake','Python בסיסי'];
+const MARGIN=1, JUNIOR_MAX=2;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const isHe=s=>/[֐-׿]/.test(s);
+const tags=(a,cls='')=>a.map(t=>`<span class="tag ${cls} ${isHe(t)?'he':''}">${esc(t)}</span>`).join('');
+const put=(id,a,cls)=>{document.getElementById(id).innerHTML=tags(a,cls)};
+put('titlesEn',TITLES_EN);put('titlesHe',TITLES_HE);put('liExtra',LI_EXTRA);put('boardQ',BOARD_Q);put('genQ',GEN_Q);
+put('kw',KW);put('excl',EXCL,'bad');put('anaS',ANA);put('engS',ENG);
+put('dataQ',DATA_Q);put('senior',SENIOR,'bad');put('dataKw',DATA_KW);put('block',BLOCK,'bad');put('plus',PLUS);put('learn',LEARN);
+// years since 12/2023, counted in whole months like the agent does
+const d=new Date();const Y=Math.max(0,((d.getFullYear()-2023)*12+(d.getMonth()+1-12))/12);
+const f1=x=>(Math.round(x*10)/10).toFixed(1);
+document.getElementById('yrs').textContent=f1(Y);
+document.getElementById('fam').innerHTML=FAM.map(f=>{
+  const jr=f.q!=='רחב';const c=Y*f.w+MARGIN;const ceil=jr?Math.max(c,JUNIOR_MAX):c;
+  return `<tr><td><b>${esc(f.he)}</b></td><td><div class="tags">${tags(f.v)}</div></td><td>${jr?'רק ג׳וניור':'רחב'}</td><td class="n">${f.w.toFixed(1)}</td><td class="n"><b>${f1(ceil)}</b> שנים${jr&&ceil>c?'<br><span class="mut">(מינימום ג׳וניור)</span>':''}</td></tr>`;}).join('');
+}
+</script>
+</body>
+</html>
