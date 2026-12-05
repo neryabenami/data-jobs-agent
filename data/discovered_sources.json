@@ -1937,5 +1937,26 @@
   "company": "TAPI",
   "via": "נמצא דרך LinkedIn",
   "found_on": "2026-12-03"
+ },
+ {
+  "kind": "comeet",
+  "slug": "comeet.com/jobs/gett/A0.002",
+  "company": "",
+  "via": "https://www.comeet.com/jobs/gett/A0.002",
+  "found_on": "2026-12-05"
+ },
+ {
+  "kind": "greenhouse",
+  "slug": "sentinellabs",
+  "company": "",
+  "via": "https://job-boards.greenhouse.io/sentinellabs",
+  "found_on": "2026-12-05"
+ },
+ {
+  "kind": "workday",
+  "slug": "https://intel.wd1.myworkdayjobs.com/External",
+  "company": "",
+  "via": "https://intel.wd1.myworkdayjobs.com/External",
+  "found_on": "2026-12-05"
  }
 ]
