@@ -83,22 +83,31 @@ def run(args):
     ctx, accepted, stale, reasons = pipeline.scan_and_evaluate(http, now, only)
     new_jobs, cumulative, removed = pipeline.update_cumulative(state, accepted, stale, now,
                                                                getattr(ctx, "company_types", {}))
+    # the data-roles search (config/data_roles.yaml) has its own cumulative list, ordered by score
+    data_new, data_cum, data_removed = pipeline.update_cumulative(
+        state, getattr(ctx, "data_accepted", []), getattr(ctx, "data_stale", []), now,
+        getattr(ctx, "company_types", {}), key="data_jobs")
+    data_new, data_cum = pipeline.sort_by_score(data_new), pipeline.sort_by_score(data_cum)
+    data_reasons = getattr(ctx, "data_reasons", {})
 
     report = os.path.join(C.REPORTS_DIR, f"jobs_report_{today.isoformat()}.xlsx")
-    excel.build(report, new_jobs, cumulative)
-    excel.verify(report, len(new_jobs))
+    excel.build(report, new_jobs, cumulative, data_new, data_cum)
+    excel.verify(report, len(new_jobs), len(data_new))
 
     summary = [f"## דוח {today}", f"- משרות גולמיות שנבדקו: {len(ctx.raw_jobs)}",
                f"- עברו את כל הכללים: {len(accepted)}", f"- חדשות: {len(new_jobs)}",
                f"- ברשימה המצטברת: {len(cumulative)} (הוסרו {removed})",
-               f"- קישורים שנסרקו: {len(ctx.statuses)}", "", "### סיבות סינון",
-               *[f"- {k}: {v}" for k, v in reasons.most_common()]]
+               f"- קישורים שנסרקו: {len(ctx.statuses)}",
+               f"- דאטה: חדשות {len(data_new)}, ברשימה המצטברת {len(data_cum)} (הוסרו {data_removed})",
+               "", "### סיבות סינון (אנליסט)", *[f"- {k}: {v}" for k, v in reasons.most_common()],
+               "", "### סיבות סינון (דאטה)", *[f"- {k}: {v}" for k, v in data_reasons.most_common()]]
     log.info("\n".join(summary))
     write_github_summary(summary)
     with open(os.path.join(C.DATA_DIR, "last_run.json"), "w", encoding="utf-8") as f:
         json.dump({"run_at": now.isoformat(), "raw": len(ctx.raw_jobs), "accepted": len(accepted),
                    "new": len(new_jobs), "cumulative": len(cumulative), "removed": removed,
                    "links": len(ctx.statuses), "reasons": dict(reasons),
+                   "data_new": len(data_new), "data_cumulative": len(data_cum), "data_reasons": dict(data_reasons),
                    "locations_treated_as_abroad": dict(ctx.foreign_locations.most_common(80))},
                   f, ensure_ascii=False, indent=1)
 
@@ -106,8 +115,10 @@ def run(args):
         log.info("--no-send: report saved to %s (state not modified)", report)
         return 0
 
-    subject = f"דוח משרות Data Analytics | {today.strftime('%d/%m/%Y')} | {len(new_jobs)} משרות חדשות"
-    body = mailer.body_html(today.strftime("%d/%m/%Y"), new_jobs, cumulative, ctx.statuses, removed)
+    subject = (f"דוח משרות | {today.strftime('%d/%m/%Y')} | אנליסט: {len(new_jobs)} חדשות"
+               f" | דאטה: {len(data_new)} חדשות")
+    body = mailer.body_html(today.strftime("%d/%m/%Y"), new_jobs, cumulative, ctx.statuses, removed,
+                            data_new, data_cum, data_removed)
     if args.test_email:
         to = mailer.send("[בדיקה] " + subject, body, report)
         log.info("test e-mail sent to %s (state not modified)", to)
@@ -115,15 +126,16 @@ def run(args):
 
     wait_until(send_at)  # hard rule: never before 10:00 Asia/Jerusalem
     assert il_now() >= send_at
-    excel.verify(report, len(new_jobs))  # the attachment is today's, freshly built file
+    excel.verify(report, len(new_jobs), len(data_new))  # the attachment is today's, freshly built file
     to = mailer.send(subject, body, report)
     log.info("report e-mailed at %s to %s", il_now().strftime("%H:%M:%S"), to)
 
     state["jobs"] = [j.to_dict() for j in cumulative]
+    state["data_jobs"] = [j.to_dict() for j in data_cum]
     state["last_sent_date"] = today.isoformat()
     state["history"] = (state.get("history", []) + [{
         "date": today.isoformat(), "sent_at": il_now().strftime("%H:%M:%S"), "new": len(new_jobs),
-        "cumulative": len(cumulative), "links": len(ctx.statuses)}])[-60:]
+        "cumulative": len(cumulative), "data_new": len(data_new), "data_cumulative": len(data_cum), "links": len(ctx.statuses)}])[-60:]
     pipeline.save_state(state)
     prune_reports()
     return 0

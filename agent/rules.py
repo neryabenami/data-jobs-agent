@@ -2,6 +2,7 @@
 import re
 
 from . import config as C
+from . import data_roles
 from .textutil import norm, norm_he_gender
 
 
@@ -58,8 +59,13 @@ def title_class(title):
 
 
 def is_potential(title):
-    """Stage 1: should this job's full page be opened and checked?"""
+    """Stage 1 of the analyst search: should this job's full page be opened and checked?"""
     return title_class(title) in ("listed", "variant", "combined", "candidate")
+
+
+def is_wanted(title):
+    """Used by every source: open the job if either search (analyst or data roles) may want it."""
+    return is_potential(title) or data_roles.is_wanted_title(title)
 
 
 # Legal / privacy notices about the applicant's own data ("...keep your personal data in our database")

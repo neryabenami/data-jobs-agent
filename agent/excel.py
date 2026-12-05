@@ -1,15 +1,20 @@
-"""Section 11: the .xlsx report with exactly 2 sheets (new jobs, cumulative list)."""
+"""Section 11: the .xlsx report - 4 sheets: new / cumulative for the analyst search and for the data-roles search."""
 import os
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Font, PatternFill, Border, Side
 from openpyxl.utils import get_column_letter
 
-SHEETS = ["משרות חדשות", "רשימה מצטברת"]
+SHEETS = ["חדשות אנליסט", "מצטבר אנליסט", "חדשות דאטה", "מצטבר דאטה"]
 JOB_HEADERS = ["תפקיד", "סוג חברה", "חברה", "מקור", "מיקום", "ניסיון", "סיבה להתאמה", "קישור ישיר למשרה",
                "תאריך פרסום המשרה"]
 JOB_WIDTHS = [38, 20, 24, 18, 24, 22, 60, 55, 22]
 LINK_COL = JOB_HEADERS.index("קישור ישיר למשרה") + 1
+# data-roles sheets: score first, then the same columns, plus what is missing
+DATA_HEADERS = ["תפקיד", "ציון", "קטגוריה", "משפחה", "סוג חברה", "חברה", "מקור", "מיקום", "ניסיון",
+                "סיבה להתאמה", "מה חסר", "קישור ישיר למשרה", "תאריך פרסום המשרה"]
+DATA_WIDTHS = [38, 8, 11, 18, 20, 24, 18, 24, 22, 60, 40, 55, 22]
+CATEGORY_FILL = {"להגיש": "E2EFDA", "מתיחה": "FFF2CC"}
 
 HEADER_FILL = PatternFill("solid", fgColor="1F4E78")
 HEADER_FONT = Font(bold=True, color="FFFFFF")
@@ -29,39 +34,49 @@ def _sheet(ws, headers, widths, freeze="A2"):
     ws.row_dimensions[1].height = 30
 
 
-def _jobs(ws, jobs):
-    # "תפקיד" and "סוג חברה" stay in view when scrolling sideways; the header row stays when scrolling down
-    _sheet(ws, JOB_HEADERS, JOB_WIDTHS, freeze="C2")
+def _jobs(ws, jobs, data=False):
+    # the first columns stay in view when scrolling sideways; the header row stays when scrolling down
+    headers = DATA_HEADERS if data else JOB_HEADERS
+    _sheet(ws, headers, DATA_WIDTHS if data else JOB_WIDTHS, freeze="D2" if data else "C2")
+    link_col = headers.index("קישור ישיר למשרה") + 1
     for j in jobs:
-        ws.append([j.title, j.company_type, j.company, j.source, j.location, j.experience, j.reason, j.url,
-                   j.date_display])
+        if data:
+            ws.append([j.title, j.score, j.category, j.family, j.company_type, j.company, j.source, j.location,
+                       j.experience, j.reason, j.missing, j.url, j.date_display])
+        else:
+            ws.append([j.title, j.company_type, j.company, j.source, j.location, j.experience, j.reason, j.url,
+                       j.date_display])
         r = ws.max_row
-        link = ws.cell(row=r, column=LINK_COL)
+        if data and j.category in CATEGORY_FILL:
+            ws.cell(row=r, column=3).fill = PatternFill("solid", fgColor=CATEGORY_FILL[j.category])
+        link = ws.cell(row=r, column=link_col)
         if j.url.startswith("http"):
             link.hyperlink, link.font = j.url, LINK_FONT
-        for col in range(1, len(JOB_HEADERS) + 1):
+        for col in range(1, len(headers) + 1):
             cell = ws.cell(row=r, column=col)
             # centered, one line per row: long text is clipped, never widens the row
             cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=False)
             cell.border = THIN
     if ws.max_row > 1:
-        ws.auto_filter.ref = f"A1:{get_column_letter(len(JOB_HEADERS))}{ws.max_row}"
+        ws.auto_filter.ref = f"A1:{get_column_letter(len(headers))}{ws.max_row}"
 
 
-def build(path, new_jobs, cumulative):
+def build(path, new_jobs, cumulative, data_new=(), data_cumulative=()):
     wb = Workbook()
     ws_new = wb.active
     ws_new.title = SHEETS[0]
     _jobs(ws_new, new_jobs)
     _jobs(wb.create_sheet(SHEETS[1]), cumulative)
+    _jobs(wb.create_sheet(SHEETS[2]), data_new, data=True)
+    _jobs(wb.create_sheet(SHEETS[3]), data_cumulative, data=True)
 
     os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
     wb.save(path)
     return path
 
 
-def verify(path, expected_new):
-    """Sanity check before sending (section 12.3): real xlsx, exactly the 2 sheets, row counts match."""
+def verify(path, expected_new, expected_data_new=None):
+    """Sanity check before sending (section 12.3): real xlsx, exactly the 4 sheets, row counts match."""
     wb = load_workbook(path, read_only=True)
     names = wb.sheetnames
     if names != SHEETS:
@@ -69,5 +84,7 @@ def verify(path, expected_new):
     rows_new = wb[SHEETS[0]].max_row - 1
     if rows_new != expected_new:
         raise ValueError(f"מספר משרות חדשות בקובץ ({rows_new}) לא תואם ({expected_new})")
+    if expected_data_new is not None and wb[SHEETS[2]].max_row - 1 != expected_data_new:
+        raise ValueError(f"מספר משרות דאטה חדשות בקובץ ({wb[SHEETS[2]].max_row - 1}) לא תואם ({expected_data_new})")
     wb.close()
     return True

@@ -39,7 +39,7 @@ def scan_elbit(ctx, url, st):
     for j in jobs or []:
         title = (j.get("jobTitle") or "").strip()
         jid = j.get("jobId")
-        if not jid or str(j.get("status", "1")) != "1" or not rules.is_potential(title):
+        if not jid or str(j.get("status", "1")) != "1" or not rules.is_wanted(title):
             continue
         job_url = ELBIT_JOB.format(jid)
         if not ctx.first_time(job_url):
@@ -82,7 +82,7 @@ def scan_oracle(ctx, url, st):
     fails = 0
     for r in reqs:
         title, rid = (r.get("Title") or "").strip(), r.get("Id")
-        if not rid or not rules.is_potential(title):
+        if not rid or not rules.is_wanted(title):
             continue
         job_url = f"https://{api_host}/hcmUI/CandidateExperience/he/sites/{site}/job/{rid}"
         if not ctx.first_time(job_url):
@@ -121,7 +121,7 @@ def scan_hot(ctx, url, st):
     st.method = "HOT - ממשק המשרות של אתר הקריירה"
     for v in ((data or {}).get("data") or {}).get("vacanciesDetails") or []:
         title, code = (v.get("jobTitle") or "").strip(), v.get("vacancyName") or ""
-        if not code or not rules.is_potential(title):
+        if not code or not rules.is_wanted(title):
             continue
         job_url = f"{HOT_PAGE}?job={quote(code)}"  # the site shows every job on one page; the code keeps it unique
         if not ctx.first_time(job_url):
@@ -148,7 +148,7 @@ def scan_555(ctx, url, st):
         title_el, link, desc_el = (it.select_one(".career-title"), it.select_one("a.more-link[id]"),
                                    it.select_one(".career-extra"))
         title = title_el.get_text(" ", strip=True) if title_el else ""
-        if not title or not link or not rules.is_potential(title):
+        if not title or not link or not rules.is_wanted(title):
             continue
         code = link["id"].replace("position_info_", "")
         # "?position=" (the site's own share link) is dropped as a tracking parameter by canonical_url
@@ -176,7 +176,7 @@ def scan_fibi(ctx, url, st):
             continue
         for a in soup.select('ul.article-references a[href^="#section_"]'):
             title, sid = a.get_text(" ", strip=True), a["href"][1:]
-            if not rules.is_potential(title):
+            if not rules.is_wanted(title):
                 continue
             section = soup.find(id=sid)
             if section is None:

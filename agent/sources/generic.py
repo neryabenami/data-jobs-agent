@@ -209,7 +209,7 @@ def crawl(ctx, url, method="סריקה כללית של עמוד (HTML / JSON-LD)
             continue
         if JOB_DETAIL_HREF_RE.search(urlparse(href).path + "?" + urlparse(href).query):
             job_like += 1
-        if rules.is_potential(text):
+        if rules.is_wanted(text):
             links.append((href, text))
     links = list(dict(links).items())[:C.GENERIC_MAX_DETAIL_PER_PAGE]
     if not links and job_like >= 2:
@@ -266,7 +266,7 @@ def _scan_adamtotal(ctx, url, soup, site, st):
         title = (card.get("data-job-title") or "").replace("\\", "/").strip()
         link = card.select_one("a.job-detail-link[href]")
         desc = card.select_one(".description-text")
-        if not title or not link or not rules.is_potential(title):
+        if not title or not link or not rules.is_wanted(title):
             continue
         job_url = urljoin(url, link["href"])
         if not ctx.first_time(job_url):
@@ -318,7 +318,7 @@ def scan_secret_tlv(ctx):
             break
     fails = 0
     for href, (title, company, location) in cards.items():
-        if not rules.is_potential(title) or not ctx.first_time(href):
+        if not rules.is_wanted(title) or not ctx.first_time(href):
             continue
         try:
             jhtml = http.get_text(href)

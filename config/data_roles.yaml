@@ -1,0 +1,102 @@
+# Settings for the second search: "data" roles (sheets "חדשות דאטה" / "מצטבר דאטה").
+# The analyst search is unchanged and is configured in agent/config.py.
+# Built from the "לוגיקת סוכן המשרות" spec (12/2026). No language model: everything is rule based.
+
+profile:
+  experience:
+    - role: data_analyst
+      start: 2023-12
+      end: null              # null = until today
+  margin_years: 1            # ceiling(family) = years_in_role * weight + margin_years
+  senior_unlock_years: 5     # senior words stop blocking once relevant years in the family reach this
+
+weights:                     # how much one year in a role counts per family
+  data_analyst:
+    bi: 1.0
+    sql: 0.8
+    integration: 0.8
+    implementation: 0.8
+    data_quality: 0.8
+    analytics_eng: 0.7
+    etl: 0.4
+    data_eng: 0.4
+    product: 0.2
+    solutions: 0.2
+    ai_automation: 0.2
+    project_mgmt: 0.2
+
+# search: broad        = any job whose title matches
+# search: junior_only  = only when the title or description says Junior / Entry level / ג'וניור,
+#                        or the description asks for at most `junior_max_years` years
+families:
+  bi:
+    name: פיתוח BI
+    search: broad
+    titles: ["BI Developer", "Business Intelligence Developer", "Power BI Developer", "Tableau Developer", "BI Engineer", "BI Specialist", "BI Consultant", "מפתח BI", "מיישם BI"]
+  sql:
+    name: פיתוח SQL
+    search: broad
+    titles: ["SQL Developer", "Database Developer", "T-SQL Developer", "PL/SQL Developer", "Data Developer", "מפתח SQL", "מפתח DATA", "מפתח דאטה"]
+  integration:
+    name: אינטגרציה
+    search: broad
+    titles: ["Data Integration Engineer", "Integration Engineer", "Integration Specialist", "Technical Integration", "Data Onboarding", "מהנדס אינטגרציה"]
+  implementation:
+    name: הטמעה
+    search: broad
+    titles: ["Implementation Engineer", "Implementation Specialist", "Implementation Consultant", "BI Implementation", "מיישם", "מהנדס הטמעה"]
+  data_quality:
+    name: איכות נתונים
+    search: broad
+    titles: ["Data Quality Engineer", "Data Quality Analyst", "Data QA", "Data Governance", "Data Steward", "בקר נתונים"]
+  analytics_eng:
+    name: הנדסת אנליטיקה
+    search: broad
+    titles: ["Analytics Engineer", "Analytics Developer", "BI Data Engineer", "Data Modeler", "dbt Developer", "מהנדס BI"]
+  etl:
+    name: פיתוח ETL
+    search: broad
+    titles: ["ETL Developer", "ETL Engineer", "DWH Developer", "Data Warehouse Developer", "SSIS Developer", "מפתח ETL", "מפתח DWH"]
+  data_eng:
+    name: הנדסת נתונים
+    search: broad
+    titles: ["Data Engineer", "Junior Data Engineer", "Data Pipeline Engineer", "Data Operations Engineer", "מהנדס נתונים", "מהנדס דאטה"]
+  product:
+    name: מוצר דאטה
+    search: junior_only
+    titles: ["Data Product Manager", "Product Manager Data", "Technical Product Manager", "מנהל מוצר דאטה"]
+  solutions:
+    name: פתרונות
+    search: junior_only
+    titles: ["Solutions Engineer", "Sales Engineer", "Pre-Sales Engineer", "Solutions Consultant", "מהנדס פתרונות"]
+  ai_automation:
+    name: אוטומציה ו-AI
+    search: junior_only
+    titles: ["AI Automation Engineer", "Automation Specialist", "AI Solutions Developer", "RPA Developer", "מפתח פתרונות AI"]
+  project_mgmt:
+    name: ניהול פרויקטים
+    search: junior_only
+    titles: ["Technical Project Manager", "Data Project Manager", "IT Project Manager", "מנהל פרויקטים טכנולוגיים"]
+
+junior_max_years: 2
+
+# Queries for search sites (LinkedIn gets every title above, grouped; these go to Drushim / JobMaster / AllJobs)
+board_queries: ["BI developer", "Power BI developer", "SQL developer", "data engineer", "ETL developer", "DWH developer", "analytics engineer", "data quality", "data integration", "BI implementation", "מפתח BI", "מפתח SQL", "מהנדס נתונים", "מפתח ETL", "מיישם BI"]
+
+filters:
+  senior_words: ["Senior", "Sr", "Snr", "Lead", "Principal", "Staff", "Head", "Architect", "Team Lead", "בכיר", "ראש צוות", "מנהל צוות"]
+  # at least one must appear in the description (keeps "Integration Engineer" etc. to data jobs)
+  required_data_tools: ["SQL", "BI", "DWH", "ETL", "Power BI", "Tableau"]
+
+scoring:
+  base: 80
+  apply: 75                  # 75+ = להגיש
+  stretch: 50                # 50-74 = מתיחה; below = לדלג (not in the report)
+  finance_bonus: 10          # banks, insurance and finance companies
+  blocker_penalty: 30        # per blocker that is a requirement (not an advantage)
+  learnable_penalty: 8       # per learnable gap that is a requirement
+  plus_points: 3             # per known tool found in the description
+  plus_max: 15
+  blockers_if_required: ["Scala", "Java", "Spark", "Kafka", "Kubernetes", "Terraform", "Airflow", "Python ברמה גבוהה", "ניסיון בפיתוח תוכנה"]
+  learnable_gaps: ["ETL", "dbt", "BigQuery", "Snowflake", "Python בסיסי"]
+  plus: ["SQL", "Power BI", "DAX", "Tableau", "Excel", "Stored Procedures", "Data Quality", "BI", "DWH", "SSIS", "Junior", "ג׳וניור", "Entry level"]

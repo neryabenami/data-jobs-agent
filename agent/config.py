@@ -75,7 +75,7 @@ TITLES_HE = [
 # Search queries per source. LinkedIn supports boolean OR, so titles are grouped.
 LINKEDIN_QUERY_GROUP_SIZE = 7
 LINKEDIN_EXTRA_QUERIES = ["analyst", "analytics", "אנליסט", "אנליסטית", "אנליסט/ית"]
-BOARD_QUERIES = [  # Israeli boards (Drushim / JobMaster / AllJobs / generic boards)
+BOARD_QUERIES = [  # Israeli boards (Drushim / JobMaster / AllJobs); data-roles queries: config/data_roles.yaml
     "data analyst", "analyst", "BI analyst", "business analyst", "product analyst",
     "marketing analyst", "business intelligence", "analytics", "insights analyst",
     "risk analyst", "fraud analyst", "operations analyst", "financial analyst", "sales analyst",
@@ -233,7 +233,8 @@ HAIFA_TERMS = ["haifa", "חיפה", "krayot", "הקריות", "kiryat ata", "ק�
 FOREIGN_TERMS = [
     "united states", "usa", "u.s.", "new york", "nyc", "san francisco", "boston", "chicago", "austin",
     "seattle", "los angeles", "denver", "atlanta", "miami", "dallas", "remote - us", "remote us", "us remote",
-    "united kingdom", "london", "uk", "england", "manchester", "ireland", "dublin", "germany", "berlin",
+    "united kingdom", "london", "uk", "england", "manchester", "ireland", "dublin", "scotland", "edinburgh",
+    "glasgow", "dundee", "wales", "cardiff", "belfast", "germany", "berlin",
     "munich", "france", "paris", "spain", "madrid", "barcelona", "netherlands", "amsterdam", "poland",
     "warsaw", "krakow", "romania", "bucharest", "ukraine", "kyiv", "kiev", "portugal", "lisbon", "italy",
     "milan", "sweden", "stockholm", "denmark", "copenhagen", "switzerland", "zurich", "austria", "vienna",
@@ -283,7 +284,7 @@ GENERIC_BOARDS = [
     ("GotFriends", "https://www.gotfriends.co.il/jobs/?search={q}"),
     ("JobKarov", "https://www.jobkarov.com/Search?q={q}"),
 ]
-GENERIC_BOARD_QUERIES = ["data analyst", "analyst", "אנליסט", "BI"]
+GENERIC_BOARD_QUERIES = ["data analyst", "analyst", "אנליסט", "BI", "BI developer", "data engineer"]
 GENERIC_MAX_DETAIL_PER_PAGE = 40
 
 # Best-effort search-engine discovery of company career pages hosted on ATS platforms

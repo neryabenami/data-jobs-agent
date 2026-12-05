@@ -8,7 +8,8 @@ from datetime import datetime, date
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from agent import config as C, dates, excel, pipeline, rules  # noqa: E402
+from agent import config as C, data_roles, dates, excel, pipeline, rules  # noqa: E402
+from agent import company_type as CT  # noqa: E402
 from agent.location import classify  # noqa: E402
 from agent.models import RawJob, Job, SourceStatus  # noqa: E402
 
@@ -220,18 +221,111 @@ class Cumulative(unittest.TestCase):
 
 
 class ExcelFile(unittest.TestCase):
-    def test_two_sheets(self):
+    def test_four_sheets(self):
         j, _, _ = pipeline.evaluate(raw(), NOW)
+        dj, _, _ = pipeline.evaluate_data(raw("BI Developer", DATA_DESC), NOW)
+        pipeline.finish_data_score(dj)
         with tempfile.TemporaryDirectory() as d:
-            p = excel.build(os.path.join(d, "r.xlsx"), [j], [j])
-            self.assertTrue(excel.verify(p, 1))
+            p = excel.build(os.path.join(d, "r.xlsx"), [j], [j], [dj], [dj])
+            self.assertTrue(excel.verify(p, 1, 1))
             from openpyxl import load_workbook
             wb = load_workbook(p)
-            self.assertEqual(wb.sheetnames, ["משרות חדשות", "רשימה מצטברת"])  # no source-status tabs
-            self.assertEqual([c.value for c in wb["משרות חדשות"][1]], excel.JOB_HEADERS)
+            self.assertEqual(wb.sheetnames, ["חדשות אנליסט", "מצטבר אנליסט", "חדשות דאטה", "מצטבר דאטה"])
+            self.assertEqual([c.value for c in wb["חדשות אנליסט"][1]], excel.JOB_HEADERS)
+            ws = wb["חדשות דאטה"]
+            self.assertEqual([c.value for c in ws[1]], excel.DATA_HEADERS)
+            self.assertEqual((ws["A2"].value, ws["B2"].value, ws["C2"].value), ("BI Developer", dj.score, dj.category))
+            self.assertEqual(ws.freeze_panes, "D2")
+            self.assertEqual(ws.cell(row=2, column=12).hyperlink.target, dj.url)
             # empty "new jobs" still produces a valid file with headers only
             p2 = excel.build(os.path.join(d, "r2.xlsx"), [], [j])
             self.assertTrue(excel.verify(p2, 0))
+
+
+DATA_DESC = ("We are looking for a BI Developer to build Power BI dashboards and SQL stored procedures over our DWH. "
+             "Requirements:\n2+ years of experience in the data field\nStrong SQL, Power BI, DAX\n"
+             "Advantages:\nPython, dbt, Airflow")
+
+
+class DataRoles(unittest.TestCase):
+    TODAY = date(2026, 12, 5)
+
+    def test_family_by_title(self):
+        cases = {"Power BI Developer": "bi", "מפתח/ת DATA להחלפה לחל\"ד": "sql", "BI Data Engineer": "analytics_eng",
+                 "Junior Data Engineer": "data_eng", "מהנדסת נתונים": "data_eng", "מיישם/ת BI": "bi",
+                 "Technical Project Manager": "project_mgmt", "Data Center Technician": None, "Data Analyst": None}
+        for t, fam in cases.items():
+            self.assertEqual(data_roles.family_of(t), fam, t)
+
+    def test_sources_open_data_titles_but_analyst_rules_do_not_change(self):
+        self.assertTrue(rules.is_wanted("BI Developer"))
+        self.assertFalse(rules.is_potential("BI Developer"))
+        self.assertTrue(rules.is_wanted("Data Analyst"))
+        self.assertFalse(rules.is_wanted("Backend Developer"))
+
+    def test_ceiling_grows_with_time(self):
+        self.assertAlmostEqual(data_roles.ceiling("bi", self.TODAY), 4.0)
+        self.assertAlmostEqual(data_roles.ceiling("data_eng", self.TODAY), 2.2)
+        self.assertAlmostEqual(data_roles.ceiling("product", self.TODAY), 1.6)
+        self.assertGreater(data_roles.ceiling("bi", date(2028, 12, 5)), 5.9)
+
+    def test_min_years(self):
+        self.assertEqual(data_roles.min_years("Requirements: 3+ years of experience with SQL. 2-4 years in BI"), 2)
+        self.assertEqual(data_roles.min_years("ניסיון של שנתיים לפחות בעבודה עם SQL"), 2)
+        self.assertEqual(data_roles.min_years("3 שנות ניסיון בפיתוח BI"), 3)
+        self.assertIsNone(data_roles.min_years("The company was founded 10 years ago. SQL."))
+
+    def test_accepts_and_scores(self):
+        m, why = data_roles.match("BI Developer", DATA_DESC, self.TODAY)
+        self.assertIsNotNone(m, why)
+        self.assertEqual(m.blockers, [])          # Airflow is listed as an advantage
+        self.assertEqual(m.gaps, [])              # dbt / Python are advantages too
+        self.assertEqual(m.score, 80 + 15)
+        self.assertEqual(data_roles.category(m.score), "להגיש")
+
+    def test_required_blocker_lowers_score(self):
+        desc = ("Data Engineer. Requirements:\n2 years of experience in data\nSQL and ETL\n"
+                "Hands-on Spark and Kafka\nExperience with Java")
+        m, _ = data_roles.match("Data Engineer", desc, self.TODAY)
+        self.assertEqual(sorted(m.blockers), ["Java", "Kafka", "Spark"])
+        self.assertIn("ETL", m.gaps)
+        self.assertEqual(data_roles.category(m.score), "לדלג")
+        self.assertIn("חוסם: ", m.missing())
+
+    def test_rejections(self):
+        cases = [
+            ("Senior BI Developer", DATA_DESC, "דאטה: כותרת בכירה"),
+            ("Data Engineer", DATA_DESC.replace("2+ years", "4+ years"), "דאטה: שנות ניסיון מעל התקרה"),
+            ("Integration Engineer", "Integrate RF hardware modules and test them in the lab with oscilloscopes "
+                                     "and signal generators. 2 years of experience.", "דאטה: אין כלי דאטה בתיאור"),
+            ("Solutions Engineer", DATA_DESC.replace("2+ years of experience", "Experience"), "דאטה: משפחה לג'וניור בלבד"),
+        ]
+        for title, desc, reason in cases:
+            m, why = data_roles.match(title, desc, self.TODAY)
+            self.assertIsNone(m, title)
+            self.assertEqual(why, reason, title)
+        m, why = data_roles.match("Junior Solutions Engineer", DATA_DESC.replace("2+ years", "1 year"), self.TODAY)
+        self.assertIsNotNone(m, why)
+
+    def test_pipeline_location_finance_bonus_and_cumulative(self):
+        dj, why, _ = pipeline.evaluate_data(raw("Data Engineer", DATA_DESC, loc="Rehovot, Israel"), NOW)
+        self.assertIsNone(dj)
+        self.assertTrue(why.startswith("דאטה: מיקום"))
+        dj, _, _ = pipeline.evaluate_data(raw("BI Developer", DATA_DESC), NOW)
+        base = dj.score
+        dj.company_type = CT.BANKS
+        pipeline.finish_data_score(dj)
+        self.assertEqual(dj.score, base + 10)
+        self.assertEqual(dj.family, "פיתוח BI")
+        state = {"jobs": [], "data_jobs": []}
+        new, cum, _ = pipeline.update_cumulative(state, [dj], [], NOW, key="data_jobs")
+        self.assertEqual(len(new), 1)
+        state["data_jobs"] = [j.to_dict() for j in cum]
+        self.assertEqual(Job.from_dict(state["data_jobs"][0]).score, dj.score)
+        new2, _, _ = pipeline.update_cumulative(state, [dj], [], NOW, key="data_jobs")
+        self.assertEqual(new2, [])                  # already listed
+        _, analyst_cum, _ = pipeline.update_cumulative(state, [], [], NOW)
+        self.assertEqual(analyst_cum, [])           # the two lists are separate
 
 
 class UserLinks(unittest.TestCase):
@@ -411,7 +505,7 @@ class CompanyTypeColumn(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = excel.build(os.path.join(d, "r.xlsx"), [j], [j])
             wb = load_workbook(p)
-            for name in ("משרות חדשות", "רשימה מצטברת"):
+            for name in ("חדשות אנליסט", "מצטבר אנליסט"):
                 ws = wb[name]
                 header = [c.value for c in ws[1]]
                 self.assertEqual(header[:3], ["תפקיד", "סוג חברה", "חברה"])

@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 from collections import Counter
 
 from . import config as C
-from . import company_type, dates, rules
+from . import company_type, data_roles, dates, rules
 from .location import classify, title_says_abroad, ISRAEL_RE
 from .models import Job
 from .sources import ScanContext, linkedin, israeli_boards, ats, generic, discovery
@@ -160,6 +160,43 @@ def evaluate(raw, now):
     return job, "נשלפה", d
 
 
+def evaluate_data(raw, now):
+    """The data-roles search (config/data_roles.yaml). Returns (Job|None, reason, date).
+
+    The score here has no finance bonus yet - it is added once the company type is known (scan_and_evaluate).
+    """
+    m, why = data_roles.match(raw.title, raw.description, dates.today_il(now))
+    if m is None:
+        return None, why, None
+    decision, loc_display, loc_note = classify(raw.location, raw.description, raw.url, raw.israeli_context)
+    if title_says_abroad(raw.title):
+        decision, loc_note = "foreign", "הכותרת מציינת מיקום מחוץ לישראל"
+    if decision in ("excluded", "foreign"):
+        return None, f"דאטה: מיקום: {loc_note or decision}", None
+    d = dates.relevant_date(raw.posted_raw, raw.updated_raw, now)
+    if dates.is_fresh(d, now) is False:
+        return None, "דאטה: ישנה מ-20 ימים", d
+    reason = m.reason() + (f"; {loc_note}" if loc_note else "") + ("; תאריך לא ידוע" if d is None else "")
+    job = Job(title=raw.title.strip(), company=raw.company.strip() or "לא צוין במקור", source=raw.source,
+              location=loc_display or C.UNKNOWN, experience=rules.extract_experience(raw.description, raw.experience_hint),
+              reason=reason, url=raw.url, date_display=d.strftime("%d/%m/%Y") if d else C.UNKNOWN_DATE,
+              date_iso=d.isoformat() if d else None, family=m.family_name, score=m.score, missing=m.missing())
+    job.key, job.alt_key = job_keys(job)
+    return job, "נשלפה", d
+
+
+def finish_data_score(job):
+    """Add the finance bonus (needs the company type) and set the category."""
+    if job.company_type in (company_type.BANKS, company_type.FINANCE):
+        job.score += data_roles.SCORING["finance_bonus"]
+    job.category = data_roles.category(job.score)
+    return job
+
+
+def sort_by_score(jobs):
+    return sorted(jobs, key=lambda j: (-j.score, company_type.RANK.get(j.company_type, 99), j.date_iso or ""))
+
+
 COMPANY_SUFFIX_RE = re.compile(r"\b(?:ltd|inc|llc|limited|group|israel|technologies|בע\"?מ|בעמ)\b")
 
 
@@ -206,10 +243,13 @@ def save_state(state):
     os.replace(tmp, STATE_FILE)
 
 
-def update_cumulative(state, accepted, stale, now, company_types=None):
-    """Returns (new_jobs, cumulative_jobs, removed_count). Mutates nothing in `state`."""
+def update_cumulative(state, accepted, stale, now, company_types=None, key="jobs"):
+    """Returns (new_jobs, cumulative_jobs, removed_count). Mutates nothing in `state`.
+
+    key: "jobs" = the analyst list, "data_jobs" = the data-roles list.
+    """
     today = dates.today_il(now).isoformat()
-    cum = [Job.from_dict(d) for d in state["jobs"]]
+    cum = [Job.from_dict(d) for d in state.get(key) or []]
     by_key = {j.key: j for j in cum}
     by_alt = {j.alt_key: j for j in cum}
     by_company_title = {_company_title_key(j): j for j in cum}
@@ -226,6 +266,9 @@ def update_cumulative(state, accepted, stale, now, company_types=None):
                 ex.location = job.location
             if not ex.experience and job.experience:
                 ex.experience = job.experience
+            if job.category:  # data roles: the latest score (the description may have changed)
+                ex.family, ex.score, ex.category, ex.missing = job.family, job.score, job.category, job.missing
+                ex.reason = job.reason
             continue
         job.first_seen = job.last_seen = today
         cum.append(job)
@@ -268,6 +311,30 @@ def scan_and_evaluate(http, now, only=None):
     ctx.foreign_locations = Counter()  # audit trail: which location strings were treated as abroad
     seen_keys, seen_alt, seen_company_title = set(), set(), set()
     per_listing = Counter()
+    # the data-roles search: a job that the analyst search did not take is checked against it
+    data_accepted, data_stale, data_reasons = [], [], Counter()
+    data_seen_keys, data_seen_alt = set(), set()
+
+    def try_data(raw):
+        if not data_roles.is_wanted_title(raw.title):
+            return
+        djob, dwhy, dd = evaluate_data(raw, now)
+        data_reasons[dwhy] += 1
+        if djob is None:
+            if dd is not None or dwhy.startswith("דאטה: מיקום"):
+                tmp = Job(title=raw.title, company=raw.company or "לא צוין במקור", source=raw.source,
+                          location="", experience="", reason="", url=raw.url, date_display="", date_iso=None)
+                data_stale.append((job_keys(tmp)[0], None, dd))
+            return
+        if djob.key in data_seen_keys or djob.alt_key in data_seen_alt:
+            data_reasons["דאטה: כפילות בהרצה"] += 1
+            return
+        data_seen_keys.add(djob.key)
+        data_seen_alt.add(djob.alt_key)
+        data_accepted.append(djob)
+        typed.append((djob, raw))
+        per_listing[raw.listing_url] += 1
+
     # Secret Tel Aviv last: the company's own recruiting system wins when both list the same job
     for raw in sorted(ctx.raw_jobs, key=lambda r: r.source == generic.SECRET_TLV_NAME):
         job, why, d = evaluate(raw, now)
@@ -286,6 +353,7 @@ def scan_and_evaluate(http, now, only=None):
                 tmp = Job(title=raw.title, company=raw.company or "לא צוין במקור", source=raw.source,
                           location="", experience="", reason="", url=raw.url, date_display="", date_iso=None)
                 stale.append((job_keys(tmp)[0], None, None))
+            try_data(raw)
             continue
         if (job.key in seen_keys or job.alt_key in seen_alt or
                 (job.source == generic.SECRET_TLV_NAME and _company_title_key(job) in seen_company_title)):
@@ -300,9 +368,19 @@ def scan_and_evaluate(http, now, only=None):
     # a job that moved to a subscribers-only board leaves the cumulative list too
     stale.extend((canonical_url(url), None, None) for url in ctx.subscribers_only)
     types = company_type.company_map(typed, _company_key)
-    for job in accepted:
+    for job in accepted + data_accepted:
         job.company_type = types.get(_company_key(job.company), company_type.OTHER)
     ctx.company_types = types
+    ctx.data_accepted = []
+    for job in data_accepted:
+        finish_data_score(job)
+        if job.category == "לדלג":
+            data_reasons["דאטה: ציון נמוך (לדלג)"] += 1
+            continue
+        data_reasons["דאטה: נשלפה"] += 1
+        ctx.data_accepted.append(job)
+    data_reasons.pop("נשלפה", None)
+    ctx.data_stale, ctx.data_reasons = data_stale, data_reasons
     for st in ctx.statuses:
         st.count = per_listing.get(st.url, 0)
         if st.notes and not st.error and st.status != "הצלחה":

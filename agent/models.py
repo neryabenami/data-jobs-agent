@@ -37,6 +37,11 @@ class Job:
     first_seen: str = ""
     last_seen: str = ""
     company_type: str = ""      # "סוג חברה" column (see company_type.py)
+    # data-roles search only (empty for analyst jobs)
+    family: str = ""            # family name, e.g. "פיתוח BI"
+    score: int = 0
+    category: str = ""          # להגיש / מתיחה
+    missing: str = ""           # blockers / learnable gaps that are requirements
 
     def to_dict(self):
         return asdict(self)

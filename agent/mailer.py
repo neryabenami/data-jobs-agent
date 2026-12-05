@@ -26,19 +26,26 @@ def settings():
     }
 
 
-def body_html(day, new_jobs, cumulative, statuses, removed):
+def body_html(day, new_jobs, cumulative, statuses, removed, data_new=(), data_cumulative=(), data_removed=0):
     ok = sum(1 for s in statuses if s.status == "הצלחה")
     partial = sum(1 for s in statuses if s.status == "חלקי")
     failed = len(statuses) - ok - partial
+    apply_n = sum(1 for j in data_new if j.category == "להגיש")
     # summary only - the jobs themselves are in the attached Excel file
     return f"""<div dir="rtl" style="font-family:Arial,sans-serif">
-<h2>דוח משרות Data Analytics - {day}</h2>
+<h2>דוח משרות - {day}</h2>
+<h3>אנליסט</h3>
 <ul>
 <li><b>משרות חדשות:</b> {len(new_jobs)}</li>
 <li><b>ברשימה המצטברת:</b> {len(cumulative)} (הוסרו {removed} משרות ישנות מ-20 ימים)</li>
-<li><b>קישורים שנסרקו:</b> {len(statuses)} (הצלחה {ok}, חלקי {partial}, נכשל/לא נגיש {failed})</li>
 </ul>
-<p>כל המשרות מופיעות בקובץ ה-Excel המצורף (2 לשוניות: משרות חדשות ורשימה מצטברת).</p>
+<h3>דאטה (BI, ‏SQL, ‏ETL, הנדסת נתונים ועוד)</h3>
+<ul>
+<li><b>משרות חדשות:</b> {len(data_new)} (מתוכן להגיש: {apply_n}, מתיחה: {len(data_new) - apply_n})</li>
+<li><b>ברשימה המצטברת:</b> {len(data_cumulative)} (הוסרו {data_removed})</li>
+</ul>
+<p><b>קישורים שנסרקו:</b> {len(statuses)} (הצלחה {ok}, חלקי {partial}, נכשל/לא נגיש {failed})</p>
+<p>כל המשרות מופיעות בקובץ ה-Excel המצורף (4 לשוניות: חדשות אנליסט, מצטבר אנליסט, חדשות דאטה, מצטבר דאטה).</p>
 </div>"""
 
 
@@ -48,7 +55,7 @@ def send(subject, html_body, attachment_path):
     msg["Subject"] = subject
     msg["From"] = cfg["from"]
     msg["To"] = ", ".join(cfg["to"])
-    msg.set_content("דוח משרות Data Analytics - הקובץ המלא מצורף.")
+    msg.set_content("דוח משרות - הקובץ המלא מצורף.")
     msg.add_alternative(html_body, subtype="html")
     with open(attachment_path, "rb") as f:
         msg.add_attachment(f.read(), maintype="application",

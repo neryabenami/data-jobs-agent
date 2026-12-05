@@ -6,7 +6,7 @@ from urllib.parse import quote, quote_plus, urljoin
 from bs4 import BeautifulSoup
 
 from .. import config as C
-from .. import rules
+from .. import data_roles, rules
 from ..models import RawJob
 from ..net import FetchError
 from ..textutil import find_jsonld_jobposting, html_to_text, jsonld_location
@@ -34,7 +34,7 @@ def _drushim_description(html):
 
 def scan_drushim(ctx):
     http = ctx.http
-    for q in C.BOARD_QUERIES:
+    for q in C.BOARD_QUERIES + data_roles.BOARD_QUERIES:
         list_url = f"https://www.drushim.co.il/jobs/search/{quote(q)}/"
         st = ctx.status(list_url, "Drushim", "Drushim search API + עמוד משרה מלא")
         if http.out_of_time():
@@ -56,7 +56,7 @@ def scan_drushim(ctx):
                 url = urljoin("https://www.drushim.co.il", link)
                 title = content.get("Name") or ""
                 company = comp.get("CompanyDisplayName") or comp.get("NameInHebrew") or ""
-                if not rules.is_potential(title):
+                if not rules.is_wanted(title):
                     continue
                 ctx.saw_company(company, "Drushim")
                 if not ctx.first_time(url):
@@ -88,7 +88,7 @@ def scan_drushim(ctx):
 # ----------------------------------------------------------------------------- JobMaster
 def scan_jobmaster(ctx):
     http = ctx.http
-    for q in C.BOARD_QUERIES:
+    for q in C.BOARD_QUERIES + data_roles.BOARD_QUERIES:
         base = f"https://www.jobmaster.co.il/jobs/?q={quote_plus(q)}"
         st = ctx.status(base, "JobMaster", "JobMaster search (HTML) + עמוד משרה מלא")
         if http.out_of_time():
@@ -117,7 +117,7 @@ def scan_jobmaster(ctx):
                 comp = a.select_one(".CompanyNameLink")
                 company = comp.get_text(" ", strip=True) if comp else ""
                 job_url = f"https://www.jobmaster.co.il/jobs/checknum.asp?key={jid}"
-                if not rules.is_potential(title):
+                if not rules.is_wanted(title):
                     continue
                 ctx.saw_company(company, "JobMaster")
                 if not ctx.first_time(job_url):
@@ -147,7 +147,7 @@ def scan_jobmaster(ctx):
 # ----------------------------------------------------------------------------- AllJobs
 def scan_alljobs(ctx):
     http = ctx.http
-    for q in C.BOARD_QUERIES:
+    for q in C.BOARD_QUERIES + data_roles.BOARD_QUERIES:
         base = ("https://www.alljobs.co.il/SearchResultsGuest.aspx?page={p}&position=&type=&freetxt="
                 + quote_plus(q))
         st = ctx.status(base.format(p=1), "AllJobs", "AllJobs search (HTML) + עמוד משרה (JSON-LD)")
@@ -180,7 +180,7 @@ def scan_alljobs(ctx):
                     ctx.subscribers_only.add(job_url)
                     continue
                 card_title = t.get_text(" ", strip=True)
-                if not rules.is_potential(card_title):
+                if not rules.is_wanted(card_title):
                     continue
                 if not ctx.first_time(job_url):
                     continue
@@ -241,7 +241,7 @@ def scan_indeed(ctx):
             continue
         for r in results:
             title, jk = r.get("displayTitle") or r.get("title", ""), r.get("jobkey")
-            if not jk or not rules.is_potential(title):
+            if not jk or not rules.is_wanted(title):
                 continue
             job_url = f"https://il.indeed.com/viewjob?jk={jk}"
             if not ctx.first_time(job_url):

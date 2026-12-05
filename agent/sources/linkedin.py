@@ -6,7 +6,7 @@ from urllib.parse import urlencode
 from bs4 import BeautifulSoup
 
 from .. import config as C
-from .. import rules
+from .. import data_roles, rules
 from ..models import RawJob
 from ..net import FetchError
 
@@ -31,6 +31,10 @@ def build_queries():
     he = list(dict.fromkeys(t.replace("/ית", "") for t in C.TITLES_HE if "ית " not in t and not t.endswith("ית")))
     queries += [" OR ".join(f'"{t}"' for t in he[i:i + n]) for i in range(0, len(he), n)]
     queries += C.LINKEDIN_EXTRA_QUERIES
+    # the data-roles search: every family title (English and Hebrew), grouped the same way
+    data = list(dict.fromkeys(re.sub(r"(?i)^junior\s", "", t) for f in data_roles.FAMILIES.values()
+                              for t in f["titles"]))
+    queries += [" OR ".join(f'"{t}"' for t in data[i:i + n]) for i in range(0, len(data), n)]
     return queries
 
 
@@ -109,7 +113,7 @@ def scan(ctx, queries=None):
             cards_total += len(cards)
             for c in cards:
                 url = f"https://www.linkedin.com/jobs/view/{c['id']}"
-                if not rules.is_potential(c["title"]):
+                if not rules.is_wanted(c["title"]):
                     continue
                 ctx.saw_company(c["company"], "LinkedIn")
                 if not ctx.first_time(url):

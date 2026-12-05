@@ -188,7 +188,7 @@ def scan_board(ctx, kind, slug, company_hint=""):
     company = company_hint or (name if name and name != slug else slug.replace("-", " ").replace("_", " ").title())
     st.site = f"{KIND_LABEL[kind]} ({company})"
     for j in jobs:
-        if not rules.is_potential(j["title"]) or not j["url"]:
+        if not rules.is_wanted(j["title"]) or not j["url"]:
             continue
         # skip jobs clearly abroad before fetching extra detail pages (stage 5 is re-applied later anyway)
         if classify(j["location"])[0] in ("foreign",) and kind in ("workable", "smartrecruiters"):
@@ -290,7 +290,7 @@ def scan_comeet(ctx, value, kind="page", company_hint=""):
     for p in positions or []:
         title = p.get("name", "")
         job_url = p.get("url_comeet_hosted_page") or p.get("url_active_page") or ""
-        if not job_url or not rules.is_potential(title) or not ctx.first_time(job_url):
+        if not job_url or not rules.is_wanted(title) or not ctx.first_time(job_url):
             continue
         loc = p.get("location") or {}
         country = "Israel" if loc.get("country") == "IL" else loc.get("country", "")
@@ -304,7 +304,7 @@ def scan_comeet(ctx, value, kind="page", company_hint=""):
 
 # ----------------------------------------------------------------------------- Workday
 WORKDAY_RE = re.compile(r"https?://([\w-]+)\.(wd\d+)\.myworkdayjobs\.com/(?:[a-z]{2}-[A-Z]{2}/)?([\w-]+)")
-WORKDAY_QUERIES = ["analyst", "analytics", "data", "BI", "insights"]
+WORKDAY_QUERIES = ["analyst", "analytics", "data", "BI", "insights", "SQL", "ETL"]
 ISRAEL_FACET_RE = re.compile(r"israel|tel aviv|herzliya|petah|ra'?anana|yokneam|haifa|jerusalem|ramat gan|netanya|"
                              r"kfar saba|hod hasharon|rosh ha|airport city|modiin|or yehuda", re.I)
 
@@ -369,7 +369,7 @@ def scan_workday(ctx, base, company_hint=""):
             for jp in posts:
                 title, path = jp.get("title", ""), jp.get("externalPath", "")
                 job_url = f"{base}{path}"
-                if not path or not rules.is_potential(title) or not ctx.first_time(job_url):
+                if not path or not rules.is_wanted(title) or not ctx.first_time(job_url):
                     continue
                 try:
                     info = http.get_json(f"{api}{path}").get("jobPostingInfo") or {}
