@@ -1965,5 +1965,26 @@
   "company": "",
   "via": "https://www.sensi.ai/careers/",
   "found_on": "2026-12-09"
+ },
+ {
+  "kind": "ashby",
+  "slug": "doorloop",
+  "company": "DoorLoop",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-10"
+ },
+ {
+  "kind": "ashby",
+  "slug": "empathy",
+  "company": "Empathy",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-10"
+ },
+ {
+  "kind": "lever",
+  "slug": "biocatch",
+  "company": "BioCatch",
+  "via": "נמצא דרך Secret Tel Aviv",
+  "found_on": "2026-12-10"
  }
 ]
