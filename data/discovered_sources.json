@@ -1986,5 +1986,12 @@
   "company": "BioCatch",
   "via": "נמצא דרך Secret Tel Aviv",
   "found_on": "2026-12-10"
+ },
+ {
+  "kind": "smartrecruiters",
+  "slug": "scaleops",
+  "company": "ScaleOps",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-15"
  }
 ]
