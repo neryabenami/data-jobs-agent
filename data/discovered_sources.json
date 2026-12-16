@@ -1993,5 +1993,47 @@
   "company": "ScaleOps",
   "via": "נמצא דרך LinkedIn",
   "found_on": "2026-12-15"
+ },
+ {
+  "kind": "greenhouse",
+  "slug": "vybs",
+  "company": "VYBS",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-16"
+ },
+ {
+  "kind": "ashby",
+  "slug": "camunda",
+  "company": "Camunda",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-16"
+ },
+ {
+  "kind": "ashby",
+  "slug": "candex",
+  "company": "Candex",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-16"
+ },
+ {
+  "kind": "ashby",
+  "slug": "cloudbees",
+  "company": "Cloudbees",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-16"
+ },
+ {
+  "kind": "greenhouse",
+  "slug": "datadog",
+  "company": "Datadog",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-16"
+ },
+ {
+  "kind": "ashby",
+  "slug": "menlosecurity",
+  "company": "Menlo Security Inc.",
+  "via": "נמצא דרך LinkedIn",
+  "found_on": "2026-12-16"
  }
 ]
