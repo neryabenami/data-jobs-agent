@@ -108,7 +108,7 @@ def run(args):
     report = os.path.join(C.REPORTS_DIR, f"jobs_report_{today.isoformat()}.xlsx")
     write_open_list(today, new_jobs)
     excel.build(report, new_jobs, cumulative, data_new, data_cum,
-                open_link=f"{C.OPEN_LINK_SCHEME}:{today.isoformat()}")
+                open_link=f"{C.OPEN_LINK_SCHEME}://{today.isoformat()}")
     excel.verify(report, len(new_jobs), len(data_new))
 
     summary = [f"## דוח {today}", f"- משרות גולמיות שנבדקו: {len(ctx.raw_jobs)}",

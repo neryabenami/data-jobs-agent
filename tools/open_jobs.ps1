@@ -1,8 +1,8 @@
 ﻿# Opens every new analyst job of one report day in Chrome (one new window, a tab per job).
-# Windows runs this for links like  jobagent:2026-12-15  (the blue row at the bottom of "חדשות אנליסט").
+# Windows runs this for links like  jobagent://2026-12-15  (the blue row at the bottom of "חדשות אנליסט").
 # Registered once by tools/install_open_jobs.ps1. The job list is reports/open/<date>.txt in the repository.
 #
-#   powershell -File tools\open_jobs.ps1 jobagent:2026-12-15 -DryRun   # print the URLs, open nothing
+#   powershell -File tools\open_jobs.ps1 jobagent://2026-12-15 -DryRun   # print the URLs, open nothing
 param([string]$Link = "", [switch]$DryRun)
 
 $ErrorActionPreference = "Stop"
