@@ -15,7 +15,7 @@ import time
 from datetime import datetime, timedelta
 
 from . import config as C
-from . import dates, excel, mailer, pipeline
+from . import dates, excel, jd_corpus, mailer, pipeline
 from .net import Http
 
 log = logging.getLogger("agent")
@@ -81,6 +81,10 @@ def run(args):
     http = Http(deadline=time.time() + (deadline - now).total_seconds())
     only = set(args.only.split(",")) if args.only else None
     ctx, accepted, stale, reasons = pipeline.scan_and_evaluate(http, now, only)
+    try:  # English data-analyst descriptions for the english-teacher app; never allowed to stop the report
+        log.info("job descriptions kept for the English app: %d new", jd_corpus.update(ctx.raw_jobs, today))
+    except Exception:
+        log.exception("jd_corpus update failed")
     new_jobs, cumulative, removed = pipeline.update_cumulative(state, accepted, stale, now,
                                                                getattr(ctx, "company_types", {}))
     # the data-roles search (config/data_roles.yaml) has its own cumulative list, ordered by score

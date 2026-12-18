@@ -822,3 +822,36 @@ class ComeetDetectionAndAdamTotal(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JdCorpusTests(unittest.TestCase):
+    """English data-analyst descriptions kept for the english-teacher app (agent/jd_corpus.py)."""
+    EN = "We are looking for a Data Analyst to build dashboards, define KPIs and work with stakeholders. " * 4
+    HE = "אנחנו מחפשים אנליסט/ית דאטה לבניית דשבורדים והגדרת מדדים מול בעלי עניין בחברה. " * 4
+
+    def raw(self, title, text, source="LinkedIn"):
+        return RawJob(title=title, company="X", source=source, url="https://www.linkedin.com/jobs/view/1",
+                      description=text, job_id=title)
+
+    def test_wanted(self):
+        from agent import jd_corpus
+        self.assertTrue(jd_corpus.wanted(self.raw("Senior Data Analyst", self.EN)))
+        self.assertTrue(jd_corpus.wanted(self.raw("BI Developer & Analyst", self.EN)))
+        self.assertFalse(jd_corpus.wanted(self.raw("Data Analyst", self.HE)))           # Hebrew ad
+        self.assertFalse(jd_corpus.wanted(self.raw("Financial Analyst", self.EN)))      # not a data role
+        self.assertFalse(jd_corpus.wanted(self.raw("Data Engineer", self.EN)))          # not an analyst
+        self.assertFalse(jd_corpus.wanted(self.raw("Data Analyst", self.EN, "Drushim")))  # LinkedIn only
+
+    def test_update_keeps_recent_and_dedupes(self):
+        from agent import jd_corpus
+        with tempfile.TemporaryDirectory() as d:
+            old = jd_corpus.FILE
+            jd_corpus.FILE = os.path.join(d, "jd.json")
+            try:
+                self.assertEqual(jd_corpus.update([self.raw("Data Analyst", self.EN)], date(2026, 9, 1)), 1)
+                self.assertEqual(jd_corpus.update([self.raw("Data Analyst", self.EN)], date(2026, 9, 2)), 0)
+                self.assertEqual(jd_corpus.update([self.raw("Product Analyst", self.EN)], date(2026, 12, 1)), 1)
+                ids = [j["id"] for j in jd_corpus.load()["jobs"]]
+                self.assertEqual(ids, ["Product Analyst"])  # the September one is older than 60 days
+            finally:
+                jd_corpus.FILE = old
