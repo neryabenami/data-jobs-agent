@@ -301,11 +301,3 @@ USER_SOURCES_DIR = "user_sources"   # every .txt file here = user-uploaded links
 DATA_DIR = "data"
 REPORTS_DIR = "reports"
 KEEP_REPORTS = 30
-
-# "Open all jobs" link at the bottom of the "חדשות אנליסט" sheet. The link is <scheme>://<date> (with the
-# slashes: Excel treats "<scheme>:<date>" as a file name next to the report); the scheme is
-# registered on the user's PC once by tools/install_open_jobs.ps1, and the handler (tools/open_jobs.ps1)
-# downloads reports/open/<date>.txt (one job URL per line) from the repository and opens every URL in Chrome.
-OPEN_LINK_SCHEME = "jobagent"
-OPEN_LISTS_DIR = "reports/open"
-GITHUB_REPO = "neryabenami/data-jobs-agent"

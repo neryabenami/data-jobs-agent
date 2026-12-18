@@ -13,7 +13,6 @@ import os
 import sys
 import time
 from datetime import datetime, timedelta
-from urllib.parse import quote
 
 from . import config as C
 from . import dates, excel, mailer, pipeline
@@ -41,23 +40,9 @@ def wait_until(target):
 
 
 def prune_reports():
-    for pattern in (os.path.join(C.REPORTS_DIR, "jobs_report_*.xlsx"), os.path.join(C.OPEN_LISTS_DIR, "*.txt")):
-        files = sorted(glob.glob(pattern))
-        for f in files[:-C.KEEP_REPORTS]:
-            os.remove(f)
-
-
-def write_open_list(day, jobs):
-    """reports/open/<date>.txt: the day's new analyst job URLs, one per line, for the "open all" link.
-
-    Non-ASCII characters are percent-encoded so the Windows handler reads the file the same way in any code page.
-    """
-    urls = [quote(j.url, safe=":/?#[]@!$&'()*+,;=%~") for j in jobs if j.url.startswith("http")]
-    os.makedirs(C.OPEN_LISTS_DIR, exist_ok=True)
-    path = os.path.join(C.OPEN_LISTS_DIR, f"{day.isoformat()}.txt")
-    with open(path, "w", encoding="ascii", newline="\n") as f:
-        f.write("".join(u + "\n" for u in urls))
-    return path
+    files = sorted(glob.glob(os.path.join(C.REPORTS_DIR, "jobs_report_*.xlsx")))
+    for f in files[:-C.KEEP_REPORTS]:
+        os.remove(f)
 
 
 def write_github_summary(lines):
@@ -106,9 +91,7 @@ def run(args):
     data_reasons = getattr(ctx, "data_reasons", {})
 
     report = os.path.join(C.REPORTS_DIR, f"jobs_report_{today.isoformat()}.xlsx")
-    write_open_list(today, new_jobs)
-    excel.build(report, new_jobs, cumulative, data_new, data_cum,
-                open_link=f"{C.OPEN_LINK_SCHEME}://{today.isoformat()}")
+    excel.build(report, new_jobs, cumulative, data_new, data_cum)
     excel.verify(report, len(new_jobs), len(data_new))
 
     summary = [f"## דוח {today}", f"- משרות גולמיות שנבדקו: {len(ctx.raw_jobs)}",

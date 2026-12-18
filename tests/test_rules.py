@@ -241,38 +241,6 @@ class ExcelFile(unittest.TestCase):
             p2 = excel.build(os.path.join(d, "r2.xlsx"), [], [j])
             self.assertTrue(excel.verify(p2, 0))
 
-    def test_open_all_link(self):
-        j, _, _ = pipeline.evaluate(raw(), NOW)
-        with tempfile.TemporaryDirectory() as d:
-            p = excel.build(os.path.join(d, "r.xlsx"), [j, j], [j], open_link="jobagent://2026-12-15")
-            self.assertTrue(excel.verify(p, 2))  # the blue row is not counted as a job
-            from openpyxl import load_workbook
-            ws = load_workbook(p)["חדשות אנליסט"]
-            self.assertEqual(ws.max_row, 5)  # header, 2 jobs, an empty row, the link
-            c = ws["A5"]
-            self.assertEqual(c.value, "🔗 לפתוח את כל 2 המשרות ב-Chrome")
-            self.assertEqual(c.hyperlink.target, "jobagent://2026-12-15")
-            self.assertIn("A5:D5", [str(m) for m in ws.merged_cells.ranges])
-            self.assertEqual(ws.auto_filter.ref, "A1:I3")  # the filter covers the jobs only
-            # only "חדשות אנליסט" gets the row, and only when there are new jobs
-            wb = load_workbook(excel.build(os.path.join(d, "r2.xlsx"), [], [j], open_link="jobagent://x"))
-            self.assertEqual([ws.max_row for ws in wb], [1, 2, 1, 1])
-
-    def test_open_list_file(self):
-        from agent import main
-        a, _, _ = pipeline.evaluate(raw(), NOW)
-        b, _, _ = pipeline.evaluate(raw(url="https://www.matrix.co.il/jobs/משרה/x"), NOW)
-        with tempfile.TemporaryDirectory() as d:
-            old, C.OPEN_LISTS_DIR = C.OPEN_LISTS_DIR, d
-            try:
-                p = main.write_open_list(date(2026, 12, 15), [a, b])
-            finally:
-                C.OPEN_LISTS_DIR = old
-            self.assertEqual(os.path.basename(p), "2026-12-15.txt")
-            with open(p, encoding="ascii") as f:
-                self.assertEqual(f.read().splitlines(),
-                                 [a.url, "https://www.matrix.co.il/jobs/%D7%9E%D7%A9%D7%A8%D7%94/x"])
-
 
 DATA_DESC = ("We are looking for a BI Developer to build Power BI dashboards and SQL stored procedures over our DWH. "
              "Requirements:\n2+ years of experience in the data field\nStrong SQL, Power BI, DAX\n"

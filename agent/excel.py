@@ -61,35 +61,11 @@ def _jobs(ws, jobs, data=False):
         ws.auto_filter.ref = f"A1:{get_column_letter(len(headers))}{ws.max_row}"
 
 
-OPEN_ALL_FILL = PatternFill("solid", fgColor="1D5FA8")
-OPEN_ALL_FONT = Font(bold=True, underline="single", color="FFFFFF", size=12)
-
-
-OPEN_ALL_PREFIX = "🔗 לפתוח את כל"
-
-
-def open_all_label(n):
-    return f"{OPEN_ALL_PREFIX} {n} המשרות ב-Chrome"
-
-
-def add_open_all(ws, n, link):
-    """A blue row under the jobs (one empty row between) that opens all of them - see config.OPEN_LINK_SCHEME."""
-    r = ws.max_row + 2
-    c = ws.cell(row=r, column=1, value=open_all_label(n))
-    c.hyperlink, c.font, c.fill = link, OPEN_ALL_FONT, OPEN_ALL_FILL
-    c.alignment = Alignment(horizontal="right", vertical="center")
-    ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=4)
-    ws.row_dimensions[r].height = 26
-    return r
-
-
-def build(path, new_jobs, cumulative, data_new=(), data_cumulative=(), open_link=None):
+def build(path, new_jobs, cumulative, data_new=(), data_cumulative=()):
     wb = Workbook()
     ws_new = wb.active
     ws_new.title = SHEETS[0]
     _jobs(ws_new, new_jobs)
-    if open_link and new_jobs:
-        add_open_all(ws_new, len(new_jobs), open_link)
     _jobs(wb.create_sheet(SHEETS[1]), cumulative)
     _jobs(wb.create_sheet(SHEETS[2]), data_new, data=True)
     _jobs(wb.create_sheet(SHEETS[3]), data_cumulative, data=True)
@@ -105,9 +81,7 @@ def verify(path, expected_new, expected_data_new=None):
     names = wb.sheetnames
     if names != SHEETS:
         raise ValueError(f"גליונות לא תקינים: {names}")
-    # job rows only (the "open all" row under them is not a job)
-    rows_new = sum(1 for row in wb[SHEETS[0]].iter_rows(min_row=2, values_only=True)
-                   if row and row[0] and not str(row[0]).startswith(OPEN_ALL_PREFIX))
+    rows_new = wb[SHEETS[0]].max_row - 1
     if rows_new != expected_new:
         raise ValueError(f"מספר משרות חדשות בקובץ ({rows_new}) לא תואם ({expected_new})")
     if expected_data_new is not None and wb[SHEETS[2]].max_row - 1 != expected_data_new:
