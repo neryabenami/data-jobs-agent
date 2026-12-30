@@ -2035,5 +2035,19 @@
   "company": "Menlo Security Inc.",
   "via": "נמצא דרך LinkedIn",
   "found_on": "2026-12-16"
+ },
+ {
+  "kind": "comeet_api",
+  "slug": "92.00A|29AA68176A176A534D02123607CE0",
+  "company": "",
+  "via": "https://www.passportcard.co.il/career/",
+  "found_on": "2026-12-30"
+ },
+ {
+  "kind": "greenhouse",
+  "slug": "bigpanda",
+  "company": "",
+  "via": "https://www.bigpanda.io/careers/",
+  "found_on": "2026-12-30"
  }
 ]
